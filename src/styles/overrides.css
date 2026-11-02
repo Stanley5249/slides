@@ -206,6 +206,12 @@ html.reveal-print .reveal .slides section:not(.stack) {
 
 .reveal .slides p {
   max-width: 62ch;
+}
+
+/* A line that ends on one or two characters reads as a mistake from the
+   back of a room. Chinese can break after any character, so the orphan
+   shows up there most. */
+.reveal .slides :is(p, li, dd, figcaption) {
   text-wrap: pretty;
 }
 
