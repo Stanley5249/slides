@@ -24,7 +24,6 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 <a
   class="link"
-  class:bare={!Icon}
   {href}
   target={external ? "_blank" : undefined}
   rel={external ? "noreferrer" : undefined}
@@ -56,15 +55,5 @@
     flex: none;
     align-self: center;
     color: var(--deck-icon);
-  }
-
-  /* Without an icon nothing else marks the link, so the underline stays. */
-  .bare span,
-  .link:hover span,
-  .link:focus-visible span {
-    text-decoration: underline;
-    text-decoration-color: var(--deck-link);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
   }
 </style>

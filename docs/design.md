@@ -108,6 +108,7 @@ A listing taller than the stage uses `CodeBlock` from `#lib`, which wraps long l
 - Label each element once, where it is drawn. Leave out sublabels that restate a label, role suffixes on headers, and a legend for marks that can be labeled in place.
 - Caveats go in the notes: what an excerpt leaves out, a version difference, or that a diagram or timeline is illustrative rather than measured. Mark an omission inside code with `// ...`.
 - Break a long call between its arguments by hand, so a listing never wraps inside an identifier.
+- Emphasize a link only with a leading icon. Its label stays in ink, with no color and no underline.
 
 ### Reason
 

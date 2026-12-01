@@ -209,10 +209,10 @@ html.reveal-print .reveal .slides section:not(.stack) {
   text-wrap: pretty;
 }
 
+/* A link's only mark is the icon before it; its words read as text. */
 .reveal .slides a {
-  color: var(--deck-link);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  color: var(--deck-ink);
+  text-decoration: none;
 }
 
 .reveal .slides strong {
