@@ -1,11 +1,3 @@
-<script lang="ts" module>
-  import { defineProps } from "@animotion/core";
-
-  // The preview pane is taller than the listing at every step, so the block
-  // keeps one height and can sit centered without moving as lines arrive.
-  export const props = defineProps({ class: "middle" });
-</script>
-
 <script lang="ts">
   import { Spring } from "svelte/motion";
   import { Action, Code } from "@animotion/core";

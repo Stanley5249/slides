@@ -9,7 +9,7 @@
   const missing = asset("not-written-yet.png");
 </script>
 
-<Slide class="middle">
+<Slide>
   <h2>Use screenshots as evidence, not decoration</h2>
 
   <div class="cols narrow-first">
@@ -31,7 +31,7 @@
   </div>
 </Slide>
 
-<Slide class="middle">
+<Slide>
   <h2>Show a missing screenshot</h2>
 
   <div class="cols">

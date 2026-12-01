@@ -141,12 +141,6 @@ html.reveal-print .reveal .slides section:not(.stack) {
   align-self: start;
 }
 
-/* A sparse slide, such as a figure beside a short paragraph, balances better
-   centered in the room under its title. `middle` opts a slide into that. */
-.reveal .slides section.middle:not(.stack) > :not(h1, h2) {
-  align-self: center;
-}
-
 /* The title slide is the only one with nothing to fill. It carries the same
    `:not(.stack)` as the frame above so the two weigh the same and this one,
    being later, wins the row template. Print wraps every slide in a `.pdf-page`

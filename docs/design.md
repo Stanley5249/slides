@@ -94,7 +94,7 @@ A stable frame reduces layout decisions and gives the audience a predictable rea
 
 ### Implementation
 
-The shared classes live in `src/styles/layouts.css`. Content hangs from the title at the wide gap, so every slide starts its content at the same height. A sparse slide, such as a figure beside a short paragraph, takes the `middle` class to center its content in the room under the title instead. Gaps belong to `column` and `cols`, not to individual children. Content that is shorter than its area leaves empty space below it instead of stretching tables or diagrams.
+The shared classes live in `src/styles/layouts.css`. Content hangs from the title at the wide gap, so every slide starts its content at the same height. A sparse slide keeps the same top edge; it is never centered vertically. Gaps belong to `column` and `cols`, not to individual children. Content that is shorter than its area leaves empty space below it instead of stretching tables or diagrams.
 
 The one line that names what a step changed takes the `caption` class, the voice of a `figcaption` on the left edge.
 

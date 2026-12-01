@@ -19,7 +19,7 @@
 		Middle -->[[[ End`;
 </script>
 
-<Slide class="middle">
+<Slide>
   <h2>Draw diagrams in the deck's colors</h2>
 
   <div class="cols narrow-first">
@@ -38,7 +38,7 @@
   </div>
 </Slide>
 
-<Slide class="middle">
+<Slide>
   <h2>Zoom into a wide diagram</h2>
 
   <div class="column">
@@ -54,7 +54,7 @@
   </div>
 </Slide>
 
-<Slide class="middle">
+<Slide>
   <h2>Show a diagram that fails to render</h2>
 
   <div class="cols">
