@@ -33,22 +33,11 @@ The template slide `src/template/slides/1750` shows sections and a cut bar.
 
 ## Properties
 
-The `Props` type in the component and the types in `src/lib/bar-chart.ts` carry the signature. What they do not say:
+The `Props` type in the component and the types in `src/lib/bar-chart.ts` carry the signature and what each tone means. What they do not say:
 
-- `max` is the value the full track stands for. Give charts of one quantity the same `max`, so equal lengths mean equal values across slides. A `max` that is not a positive number throws.
-- Segments run end to end in their order. A bar whose segments add up to more than `max` stops at the track's end with a `//` mark. Negative values count as zero, and a zero segment draws nothing.
-- `text` is what the room reads, so write the real value with its unit, even for a cut bar.
-- Use `valueColumn` when an outline extends past the solid bar, so the value does not sit at the end of the outline and read as the outline's own value.
-- Define the row types in TypeScript with `BarEntry` from `#lib`. Types exported from a `.svelte` file lose their information under type-aware ESLint when a slide computes its rows.
-
-## Tones
-
-| Tone       | Drawn as        | Use for                                       |
-| ---------- | --------------- | --------------------------------------------- |
-| `after`    | Solid primary   | The result, or the value the slide is about   |
-| `before`   | Solid neutral   | The value a change started from               |
-| `limit`    | Dashed outline  | A capacity, or the part a change took away    |
-| `estimate` | Hatched neutral | A value that was derived rather than measured |
+- Give charts of one quantity the same `max`, so equal lengths mean equal values across slides. A `max` that is not a positive number throws.
+- A bar whose segments add up to more than `max` stops at the track's end with a `//` mark. Negative values count as zero, and a zero segment draws nothing.
+- Tones are drawn as: `after` solid primary, `before` solid neutral, `limit` a dashed outline, and `estimate` hatched neutral.
 
 ## Accessibility
 

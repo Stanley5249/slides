@@ -21,17 +21,14 @@
     }
     return rows.map((row) => {
       if ("section" in row) return row;
-      let room = max;
+      let total = 0;
       const segments: BarSegment[] = [];
       for (const segment of row.segments) {
-        const value = Math.min(Math.max(segment.value, 0), room);
-        room -= value;
+        const start = Math.min(total, max);
+        total += Math.max(segment.value, 0);
+        const value = Math.min(total, max) - start;
         if (value > 0) segments.push({ value, tone: segment.tone });
       }
-      const total = row.segments.reduce(
-        (sum, segment) => sum + Math.max(segment.value, 0),
-        0,
-      );
       return { ...row, segments, cut: total > max };
     });
   });
