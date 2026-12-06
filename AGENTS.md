@@ -5,8 +5,6 @@
 - Use Bun exclusively for package commands, project commands, and package management.
 - Manage dependencies with `bun add` and `bun remove`. Keep `package.json` free of `scripts`.
 - Define standard commands in the root `justfile`. Use `just` recipes and run project binaries with `bun run <binary>`.
-- Get the user's approval before using CDP or other automation tools. After approval, load the `browser` skill.
-- When browser automation is approved for a visual or interaction change, capture a targeted screenshot after the relevant interaction.
 - For a static visual check, prefer `scripts/screenshot.ts` with the affected slide numbers, and read its overflow report and PNGs.
 
 ## Presentation
