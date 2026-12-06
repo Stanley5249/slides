@@ -46,9 +46,7 @@ export class Camera {
 
   #drag = $state<Drag | null>(null);
 
-  transform = $derived(
-    `translate3d(${this.x}px, ${this.y}px, 0) scale(${this.scale})`,
-  );
+  transform = $derived(`translate3d(${this.x}px, ${this.y}px, 0) scale(${this.scale})`);
   percent = $derived(Math.round(this.scale * 100));
   atMin = $derived(this.scale <= minScale);
   atMax = $derived(this.scale >= maxScale);
@@ -66,19 +64,12 @@ export class Camera {
   fit(viewport: HTMLElement, canvas: HTMLElement, plate: HTMLElement) {
     const padding = getComputedStyle(canvas);
     const availableWidth =
-      viewport.clientWidth -
-      parseFloat(padding.paddingLeft) -
-      parseFloat(padding.paddingRight);
+      viewport.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight);
     const availableHeight =
-      viewport.clientHeight -
-      parseFloat(padding.paddingTop) -
-      parseFloat(padding.paddingBottom);
+      viewport.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom);
     // offsetWidth/Height are layout sizes, unaffected by the camera transform, so this measures
     // the same whatever the camera is doing and the fit can be a single write.
-    const fit = Math.min(
-      availableWidth / plate.offsetWidth,
-      availableHeight / plate.offsetHeight,
-    );
+    const fit = Math.min(availableWidth / plate.offsetWidth, availableHeight / plate.offsetHeight);
     this.scale = Math.min(maxFitScale, Math.max(minScale, fit));
     this.x = 0;
     this.y = 0;

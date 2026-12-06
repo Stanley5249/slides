@@ -10,8 +10,7 @@
 
 import { Glob } from "bun";
 
-const embedded =
-  /data-background-iframe="(?<frame>[^"]+)"|<iframe\b[^>]*\bsrc="(?<source>[^"]+)"/g;
+const embedded = /data-background-iframe="(?<frame>[^"]+)"|<iframe\b[^>]*\bsrc="(?<source>[^"]+)"/g;
 
 async function findEmbeds() {
   const urls = new Set<string>();
@@ -50,9 +49,7 @@ async function check(url: string) {
   try {
     const response = await fetch(url);
     await response.body?.cancel();
-    const reason = response.ok
-      ? refusal(response.headers)
-      : `HTTP ${response.status}`;
+    const reason = response.ok ? refusal(response.headers) : `HTTP ${response.status}`;
     return {
       failed: Boolean(reason),
       line: `${reason ? "refused" : "ok     "}  ${url}${reason ? `  (${reason})` : ""}`,

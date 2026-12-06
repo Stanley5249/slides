@@ -125,11 +125,7 @@ html.reveal-print .reveal .slides section:not(.stack) {
    whole. Reveal marks the current point itself, so plain `fragment` items
    work. 0.6 is the least that keeps latte ink above 3:1. The extra classes
    outweigh reveal.css, which sets a shown fragment back to full opacity. */
-.reveal-viewport
-  .reveal
-  .slides
-  .dim
-  > .fragment.visible:not(.current-fragment) {
+.reveal-viewport .reveal .slides .dim > .fragment.visible:not(.current-fragment) {
   opacity: 0.6;
 }
 

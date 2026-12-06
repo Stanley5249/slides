@@ -31,10 +31,7 @@ export default defineConfig(
       // and nothing here is meant to be reopened by a consumer.
       "@typescript-eslint/consistent-type-definitions": ["error", "type"],
       // A measurement in a string is what this project does all day.
-      "@typescript-eslint/restrict-template-expressions": [
-        "error",
-        { allowNumber: true },
-      ],
+      "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
     },
   },
   {

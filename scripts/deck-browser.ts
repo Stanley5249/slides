@@ -70,9 +70,7 @@ export async function waitForDeck(page: Page) {
   await page.waitForSelector(".reveal.ready", { state: "attached" });
   await page.evaluate(() => document.fonts.ready);
   // Mermaid marks its placeholder busy until Pele returns the diagram.
-  await page.waitForFunction(
-    () => !document.querySelector('[aria-busy="true"]'),
-  );
+  await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'));
 }
 
 function freePort() {

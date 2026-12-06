@@ -8,13 +8,7 @@
 import { mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
-import {
-  build,
-  openDeck,
-  revision,
-  stage,
-  waitForDeck,
-} from "./deck-browser.ts";
+import { build, openDeck, revision, stage, waitForDeck } from "./deck-browser.ts";
 
 const { values } = parseArgs({
   options: {

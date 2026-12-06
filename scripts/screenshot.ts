@@ -37,17 +37,15 @@ try {
   // Name each slide as the counter shows it and tag the section with that
   // name, so the loop below can wait for Reveal to present it.
   const slides = await page.evaluate(() =>
-    [...document.querySelectorAll(".reveal .slides > section")].flatMap(
-      (section, h) => {
-        const children = [...section.querySelectorAll(":scope > section")];
-        const named = children.length > 0 ? children : [section];
-        return named.map((slide, v) => {
-          const name = children.length > 0 ? `${h + 1}.${v + 1}` : `${h + 1}`;
-          slide.setAttribute("data-screenshot", name);
-          return { name, stack: `${h + 1}`, hash: `#/${h}/${v}` };
-        });
-      },
-    ),
+    [...document.querySelectorAll(".reveal .slides > section")].flatMap((section, h) => {
+      const children = [...section.querySelectorAll(":scope > section")];
+      const named = children.length > 0 ? children : [section];
+      return named.map((slide, v) => {
+        const name = children.length > 0 ? `${h + 1}.${v + 1}` : `${h + 1}`;
+        slide.setAttribute("data-screenshot", name);
+        return { name, stack: `${h + 1}`, hash: `#/${h}/${v}` };
+      });
+    }),
   );
 
   for (const { name, stack, hash } of slides) {
@@ -66,9 +64,7 @@ try {
     });
 
     const outside = await page.evaluate(() => {
-      const slide = document.querySelector(
-        ".reveal .slides section.present:not(.stack)",
-      );
+      const slide = document.querySelector(".reveal .slides section.present:not(.stack)");
       if (!slide) return [];
       for (const fragment of slide.querySelectorAll(".fragment")) {
         fragment.classList.add("visible");
@@ -106,11 +102,9 @@ try {
 
     // Reveal loads a slide's images only when the slide comes near.
     await page.waitForFunction(() =>
-      [
-        ...document.querySelectorAll<HTMLImageElement>(
-          ".reveal .slides section.present img",
-        ),
-      ].every((image) => image.complete),
+      [...document.querySelectorAll<HTMLImageElement>(".reveal .slides section.present img")].every(
+        (image) => image.complete,
+      ),
     );
     const file = join(values.out, `${name}.png`);
     await page.screenshot({ path: file });

@@ -18,9 +18,7 @@
 /* Reveal recolors the arrows once it decides the background is light or dark,
    which is a class further than the first selector here reaches. */
 .reveal-viewport .reveal .controls,
-.reveal-viewport
-  .reveal:is(.has-light-background, .has-dark-background)
-  .controls {
+.reveal-viewport .reveal:is(.has-light-background, .has-dark-background) .controls {
   color: var(--deck-mark);
 }
 

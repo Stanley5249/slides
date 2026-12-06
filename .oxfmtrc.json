@@ -1,7 +1,5 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "printWidth": 80,
-  "sortPackageJson": false,
-  "sortTailwindcss": { "stylesheet": "src/styles/app.css" },
-  "svelte": {}
+  "proseWrap": "never",
+  "sortTailwindcss": { "stylesheet": "src/styles/app.css" }
 }

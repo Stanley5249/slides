@@ -14,10 +14,7 @@
 
 /* The three archetypes center their content on the stage instead of hanging it
    under a title. */
-.reveal-viewport
-  .reveal
-  .slides
-  section:is(.divider, .statement, .metric):not(.stack) {
+.reveal-viewport .reveal .slides section:is(.divider, .statement, .metric):not(.stack) {
   grid-template-rows: none;
   align-content: center;
 }

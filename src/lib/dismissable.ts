@@ -18,10 +18,7 @@ export function dismissable(blankSelector: string) {
     let startY = 0;
 
     function isBlank(target: EventTarget | null) {
-      return (
-        target === dialog ||
-        (target instanceof Element && target.matches(blankSelector))
-      );
+      return target === dialog || (target instanceof Element && target.matches(blankSelector));
     }
 
     function down(event: PointerEvent) {
