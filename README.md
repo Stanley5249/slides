@@ -35,11 +35,17 @@ Capture slides at 1280x720 at their last fragment, and list any slide whose cont
 bun run scripts/screenshot.ts [slide ...] [--out <dir>]
 ```
 
-Export a PDF named after the current commit, one page per slide with every fragment shown. Reveal prints without running Animotion actions, so a stepped code slide shows its first step:
+Export a PDF named after the current commit, one page per slide:
 
 ```sh
 bun run scripts/export-pdf.ts [--out <file>]
 ```
+
+The PDF differs from the live deck:
+
+- Each slide prints once with every fragment shown, so the PDF loses the order in which points appear.
+- Reveal prints without running Animotion actions. A slide driven by `Action`, such as stepped code, prints its first step.
+- Content in `Zoom`, including Mermaid diagrams, prints at its preview size. Crop or split a figure whose labels need the zoom viewer.
 
 Both write under `build/` by default, which the next build clears. Pass `--no-build` to reuse the current build, which leaves the commit out of the PDF's name.
 
