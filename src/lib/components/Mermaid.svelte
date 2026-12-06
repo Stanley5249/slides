@@ -152,7 +152,9 @@
         >{/each}</pre>
   </div>
 {:else}
-  <div class={`deck-slot ${className}`}><p>Rendering diagram…</p></div>
+  <div class={`deck-slot ${className}`} aria-busy="true">
+    <p>Rendering diagram…</p>
+  </div>
 {/if}
 
 <style>
