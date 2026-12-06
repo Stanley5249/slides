@@ -1,6 +1,6 @@
 /// <reference types="bun-types" />
 
-// Captures slides at the stage size with every fragment shown, and lists the
+// Captures slides at the stage size at their last fragment, and lists the
 // slides whose content runs past the stage. Source checks pass a slide whose
 // table pushes its caption off the bottom, so this is the check that sees it.
 //
@@ -43,10 +43,24 @@ try {
       return named.map((slide, v) => {
         const name = children.length > 0 ? `${h + 1}.${v + 1}` : `${h + 1}`;
         slide.setAttribute("data-screenshot", name);
-        return { name, stack: `${h + 1}`, hash: `#/${h}/${v}` };
+        // Going to the last fragment through Reveal fires the fragment
+        // events, so Animotion's actions reach their final state too.
+        const last = Math.max(
+          -1,
+          ...[...slide.querySelectorAll<HTMLElement>(".fragment")].map((fragment) =>
+            Number(fragment.dataset.fragmentIndex),
+          ),
+        );
+        const hash = last < 0 ? `#/${h}/${v}` : `#/${h}/${v}/${last}`;
+        return { name, stack: `${h + 1}`, hash };
       });
     }),
   );
+
+  const unknown = positionals.filter(
+    (wanted) => !slides.some(({ name, stack }) => wanted === name || wanted === stack),
+  );
+  if (unknown.length > 0) throw new Error(`No slide named ${unknown.join(", ")}.`);
 
   for (const { name, stack, hash } of slides) {
     if (
@@ -63,12 +77,25 @@ try {
       state: "attached",
     });
 
+    // Reveal loads a slide's images only when the slide comes near, and the
+    // actions run as transitions, so measure once both have settled.
+    await page.waitForFunction(() => {
+      const slide = document.querySelector(".reveal .slides section.present:not(.stack)");
+      if (!slide) return false;
+      const images = [...slide.querySelectorAll("img")];
+      // A looping animation never finishes, so only the finite ones count.
+      const moving = slide
+        .getAnimations({ subtree: true })
+        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
+      return (
+        images.every((image) => image.complete) &&
+        moving.every((animation) => animation.playState !== "running")
+      );
+    });
+
     const outside = await page.evaluate(() => {
       const slide = document.querySelector(".reveal .slides section.present:not(.stack)");
       if (!slide) return [];
-      for (const fragment of slide.querySelectorAll(".fragment")) {
-        fragment.classList.add("visible");
-      }
       // Reveal sizes `.slides` to the stage and scales it to the window, so a
       // rendered box past its edges is content the room cannot see.
       const stage = slide.closest(".slides")?.getBoundingClientRect();
@@ -84,10 +111,18 @@ try {
             box.right > stage.right + 1)
         );
       };
+      // Content inside a scrolling box is clipped by it, so only the box counts.
+      const clipped = (element: Element) => {
+        for (let up = element.parentElement; up && up !== slide; up = up.parentElement) {
+          if (getComputedStyle(up).overflow !== "visible") return true;
+        }
+        return false;
+      };
       // Report the outermost element past the edge, not each of its children.
       const found = [...slide.querySelectorAll("*")].filter(
         (element) =>
           past(element) &&
+          !clipped(element) &&
           !(
             element.parentElement &&
             element.parentElement !== slide &&
@@ -100,12 +135,6 @@ try {
       });
     });
 
-    // Reveal loads a slide's images only when the slide comes near.
-    await page.waitForFunction(() =>
-      [...document.querySelectorAll<HTMLImageElement>(".reveal .slides section.present img")].every(
-        (image) => image.complete,
-      ),
-    );
     const file = join(values.out, `${name}.png`);
     await page.screenshot({ path: file });
 

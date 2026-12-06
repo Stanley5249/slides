@@ -18,7 +18,9 @@ const { values } = parseArgs({
 });
 
 await build(values["no-build"]);
-const out = values.out ?? `build/export/slides-${await revision()}.pdf`;
+// A reused build may come from another commit, so only a fresh one is named.
+const name = values["no-build"] ? "slides" : `slides-${await revision()}`;
+const out = values.out ?? `build/export/${name}.pdf`;
 await mkdir(dirname(out), { recursive: true });
 
 const deck = await openDeck();

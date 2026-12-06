@@ -35,32 +35,28 @@ export async function revision() {
  * prefers reduced motion, so the deck cuts between slides instead of fading.
  */
 export async function openDeck() {
+  const browser = await chromium.launch();
   const port = freePort();
   const server = Bun.spawn(["bun", "run", "build/index.js"], {
     env: { ...process.env, HOST: "127.0.0.1", PORT: String(port) },
     stdout: "ignore",
     stderr: "inherit",
   });
+  const close = async () => {
+    try {
+      await browser.close();
+    } finally {
+      server.kill();
+      await server.exited;
+    }
+  };
   const origin = `http://127.0.0.1:${port}`;
-  const browser = await chromium.launch();
   try {
     await waitForServer(origin);
-    const page = await browser.newPage({
-      viewport: stage,
-      reducedMotion: "reduce",
-    });
-    return {
-      origin,
-      page,
-      async close() {
-        await browser.close();
-        server.kill();
-        await server.exited;
-      },
-    };
+    const page = await browser.newPage({ viewport: stage, reducedMotion: "reduce" });
+    return { origin, page, close };
   } catch (error) {
-    await browser.close();
-    server.kill();
+    await close();
     throw error;
   }
 }
