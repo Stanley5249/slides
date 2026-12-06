@@ -17,6 +17,7 @@
     "eslint": "^10.13.0",
     "eslint-plugin-svelte": "^3.23.1",
     "oxfmt": "^0.74.0",
+    "playwright": "^1.65.2",
     "postcss-html": "^2.0.0",
     "stylelint": "^17.16.0",
     "svelte": "^5.57.2",

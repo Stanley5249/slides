@@ -22,11 +22,27 @@ See the [`justfile`](justfile) for more commands.
 
 Template examples live in `src/template/slides/`. On a local `deck/<group>/<name>` branch, add numbered `src/slides/<number>/slide.svelte` files, export `title` and `lang` from `src/slides/deck.ts`, and set `source` to `"deck"` in `src/lib/deck.ts`. Keep the examples intact; `"template"` selects them. Keep shared components, styles, and routes on `main`. To update a deck, rebase its branch on `main`, then run `just ci`.
 
-## Export a PDF
+## Check and export the rendered deck
 
-1. Start the development server with `just dev`.
-2. Open <http://localhost:5173/?print-pdf> in Chrome or Edge.
-3. Print with `Ctrl+P`, turn on background graphics, and save as PDF.
+Both scripts build the deck, serve it, and drive headless Chromium through [Playwright](https://playwright.dev/). Install the browser once per machine:
+
+```sh
+bun run playwright install chromium-headless-shell
+```
+
+Capture slides at 1280x720 with every fragment shown, and list any slide whose content runs past the stage. The script exits with 1 when one does. Name slides as the counter shows them, such as `3` or `3.2`, or omit them to capture all.
+
+```sh
+bun run scripts/screenshot.ts [slide ...] [--out <dir>]
+```
+
+Export a PDF named after the current commit, one page per slide and fragment:
+
+```sh
+bun run scripts/export-pdf.ts [--out <file>]
+```
+
+Both write under `build/` by default, which the next build clears. Pass `--no-build` to reuse the current build.
 
 ## Reference
 
