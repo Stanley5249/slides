@@ -4,23 +4,34 @@
 
 - Use Bun exclusively for package commands, project commands, and package management.
 - Manage dependencies with `bun add` and `bun remove`. Keep `package.json` free of `scripts`.
-- Define standard commands in the root `justfile`. Use `just` recipes and run project binaries with `bun run <binary>`.
+- Define common development recipes in the root `justfile`.
+- Run other tools and scripts with `bun run <name>` instead of wrapping them in new recipes.
 - For a static visual check, prefer `scripts/screenshot.ts` with the affected slide numbers, and read its overflow report and PNGs.
 
-## Presentation
+## Decks
 
-- Keep Animotion and Reveal.js presentation mechanics, including their navigation, presenter, animation, and slide-runtime abstractions.
-- Use Svelte 5 components and runes for reactive and interactive content, with Tailwind and Catppuccin tokens for styling.
-- Keep `main` template-only. Put presentation content on local `deck/<group>/<name>` branches and keep those branches local.
+- Keep `main` template-only.
+- Keep each presentation on a local `deck/<group>/<name>` branch.
 
 ## Dependencies
 
+- Use Animotion and Reveal.js presentation mechanics for navigation, presenter, animation, and slide-runtime.
+- Use Svelte 5 components and runes for reactive and interactive content.
+- Use Tailwind and Catppuccin tokens for styling.
 - Use `@sveltejs/adapter-bun` for the standalone Bun server.
-- Prefer Bits UI for accessible interactive primitives and `lucide-svelte` for interface icons.
+- Use Bits UI for accessible interactive primitives.
+- Use `lucide-svelte` for icons.
 
 ## Convention
 
-- Follow the existing design system.
-- Give a slide component's classes names that the global styles do not use. Reveal owns names such as `controls`, `progress`, and `slides`, and `src/styles/` styles every match under `.reveal .slides`, so a shared name moves or restyles the element.
-- Omit redundant defaults.
 - Write documentation, comments, and UI copy in American English.
+- Follow the [design system](docs/design.md).
+- Omit default values from tool manifests and configs.
+- Don't reuse a global class name, such as `controls`, `progress`, or `slides`, in a slide component. Reveal and `src/styles/` style every match under `.reveal .slides`.
+
+## Review
+
+After changes, or at review rounds:
+
+- Check the change against each convention above.
+- Apply the `unslop` skill from Cursor pstack to documentation and deck text when it is available.
