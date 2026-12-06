@@ -39,7 +39,7 @@ Capture slides at 1280x720 at their last fragment, and list any slide whose cont
 bun run scripts/screenshot.ts [slide ...] [--out <dir>]
 ```
 
-Export a PDF named after the current commit, one page per slide and fragment. Reveal prints fragments without running Animotion actions, so a stepped code slide repeats its first listing:
+Export a PDF named after the current commit, one page per slide with every fragment shown. Reveal prints without running Animotion actions, so a stepped code slide shows its first step:
 
 ```sh
 bun run scripts/export-pdf.ts [--out <file>]

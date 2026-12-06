@@ -26,8 +26,11 @@ await mkdir(dirname(out), { recursive: true });
 const deck = await openDeck();
 try {
   const { page, origin } = deck;
-  // Reveal lays every slide out as its own page in print mode.
-  await page.goto(`${origin}/?print-pdf`, { waitUntil: "load" });
+  // Reveal reads config from the query, so each slide prints once with every
+  // fragment shown, the way a handout reads.
+  await page.goto(`${origin}/?print-pdf&pdfSeparateFragments=false`, {
+    waitUntil: "load",
+  });
   await waitForDeck(page);
   await page.waitForSelector(".reveal .slides > .pdf-page", {
     state: "attached",
