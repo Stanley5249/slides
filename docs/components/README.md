@@ -4,6 +4,7 @@ Reusable presentation components live in `src/lib/components` and are exported f
 
 ## Components
 
+- [BarChart](bar-chart.md): compare measurements as horizontal bars on a shared scale, with labels and values as text.
 - [Link](link.md): set a link with an optional icon, such as the GitHub mark.
 - [Mermaid](mermaid.md): render a Mermaid diagram, zoomable, with the parse error shown in place.
 - [Shot](shot.md): put a screenshot on a slide, zoomable, with a labelled slot when the file is missing.

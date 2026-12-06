@@ -1,3 +1,11 @@
+export type {
+  BarEntry,
+  BarRow,
+  BarSection,
+  BarSegment,
+  BarTone,
+} from "./bar-chart";
+export { default as BarChart } from "./components/BarChart.svelte";
 export { default as CodeBlock } from "./components/CodeBlock.svelte";
 export { default as GitHubMark } from "./components/GitHubMark.svelte";
 export { default as Link } from "./components/Link.svelte";
