@@ -131,7 +131,7 @@ Build a slide from its content outward:
 4. For an interactive slide, write its state and the moves between states before drawing it. The drawing shows the current state and nothing else.
 5. Draw SVG only for real geometry, such as a chip floor plan or a timeline. Layout classes place everything else, labels and controls included.
 
-A slide's own `<style>` takes sizes and gaps from the scales and leaves placement to the layout classes. `just lint-styles` runs stylelint, which flags a position, font size, gap, or column width that a slide chooses for itself.
+A slide's own `<style>` takes sizes and gaps from the scales and leaves placement to the layout classes. `just lint` runs stylelint, which flags a position, font size, gap, or column width that a slide chooses for itself.
 
 ### Reason
 
@@ -265,7 +265,7 @@ Screenshots keep the colors produced by the source application. Capture them at 
 
 ### Embedded sites
 
-A live site goes one slide below an intro slide that links to it, so the room is told before the stage becomes someone else's page. Many sites refuse to load in a frame, and the browser shows its own error page without telling the deck. Run `just check-embeds` before a talk: it builds the deck and checks each embedded site's `X-Frame-Options` and `frame-ancestors` headers. The intro slide's link is the way out when a site still fails on the venue's network.
+A live site goes one slide below an intro slide that links to it, so the room is told before the stage becomes someone else's page. Many sites refuse to load in a frame, and the browser shows its own error page without telling the deck. Before a talk, run `just build`, then `bun run scripts/check-embeds.ts` to check each embedded site's `X-Frame-Options` and `frame-ancestors` headers. The intro slide's link is the way out when a site still fails on the venue's network.
 
 ## Ownership
 

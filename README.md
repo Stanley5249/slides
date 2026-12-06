@@ -5,17 +5,13 @@ A template for building [Reveal.js](https://revealjs.com/) presentations with [A
 ## Prerequisites
 
 - [Bun](https://bun.sh/docs/installation)
-- [Just](
-
-Install as the project runtime.
-
-Optionally install [`just`](https://github.com/casey/just) to use the command recipes below.
+- [Just](https://github.com/casey/just)
 
 ## Quickstart
 
 ```sh
 # Install dependencies.
-just install
+bun install
 
 # Start the development server.
 just dev
