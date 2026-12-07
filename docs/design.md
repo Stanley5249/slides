@@ -179,7 +179,7 @@ Animotion's unlayered stylesheet can outrank layered utilities. Reveal also uses
 
 ### Implementation
 
-Reveal keeps every slide laid out, the hidden ones at zero opacity, inside a stage with a 3D perspective. A `z-index` in a hidden slide can make Chromium draw the visible slide soft, so check the neighboring slides with `scripts/screenshot.ts` after adding one.
+Reveal keeps nearby slides laid out at zero opacity inside a stage with a 3D perspective. A `z-index` or a large inline SVG with HTML labels in one of them can make Chromium draw the visible slide soft. Check the neighboring slides with `scripts/screenshot.ts` after adding one. If an inline SVG needs to stay, hide it with `visibility: hidden` under `section:not(.present)`.
 
 `tabular-nums` works on a table cell because upstream CSS does not set `font-variant-numeric`. `text-right` does not work there because Reveal sets `text-align` with a stronger selector. The shared `numeric` class provides the required specificity.
 

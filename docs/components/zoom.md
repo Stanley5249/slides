@@ -36,3 +36,7 @@ The `Props` type in the component carries the signature. Two things it does not 
 - Escape, the backdrop, or the close button exits.
 
 The enlarged copy is mounted only while the dialog is open, and the plate lays content out at its natural size, so content that fits itself to the preview box must lift that cap in its zoomed copy.
+
+## Inline SVG
+
+A trusted SVG rendered with `{@html}` can fit the preview and pass a natural-width copy as `zoomed`. Both copies sit in the page at once, so give the zoomed copy its own IDs and the references to them. A Mermaid SVG with HTML labels also picks up the deck's paragraph styles, so reset `p` inside its `foreignObject` elements.
