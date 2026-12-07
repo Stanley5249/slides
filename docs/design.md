@@ -171,13 +171,15 @@ The classes live in `src/styles/archetypes.css`. Each one centers its content on
 
 ### Rule
 
-Use the shared slide classes when they cover the layout. Add a rule to `src/styles/overrides.css` when Animotion or Reveal already controls the same property. Use a Tailwind utility only when upstream CSS does not compete with it.
+Use the shared slide classes when they cover the layout. Add a rule to `src/styles/overrides.css` when Animotion or Reveal already controls the same property. Use a Tailwind utility only when upstream CSS does not compete with it. Don't give slide content a `z-index` it does not need.
 
 ### Reason
 
 Animotion's unlayered stylesheet can outrank layered utilities. Reveal also uses descendant selectors that a single utility class may not override.
 
 ### Implementation
+
+Reveal keeps every slide laid out, the hidden ones at zero opacity, inside a stage with a 3D perspective. A `z-index` in a hidden slide can make Chromium draw the visible slide soft, so check the neighboring slides with `scripts/screenshot.ts` after adding one.
 
 `tabular-nums` works on a table cell because upstream CSS does not set `font-variant-numeric`. `text-right` does not work there because Reveal sets `text-align` with a stronger selector. The shared `numeric` class provides the required specificity.
 
