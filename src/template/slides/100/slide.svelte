@@ -11,7 +11,7 @@
   shows each slide type and when to use it.
 </p>
 
-<p class="source">
+<p>
   <Link href="https://github.com/Stanley5249/slides" icon={GitHubMark}>
     Stanley5249/slides
   </Link>

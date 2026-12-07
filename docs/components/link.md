@@ -12,12 +12,12 @@
 
 <div class="column">
   <p>Animotion drives the steps.</p>
-  <p class="source">
+  <p>
     <Link href="https://animotion.pages.dev/docs" icon={BookOpen}>Animotion docs</Link>
   </p>
 </div>
 
-<p class="source">
+<p>
   <Link href="https://github.com/Stanley5249/slides" icon={GitHubMark}>
     Stanley5249/slides
   </Link>
@@ -26,7 +26,7 @@
 
 ## Writing
 
-Place each link as [Slide text](../design.md#slide-text) says: its own `source` paragraph in the same `column` as the content it supports. Label it with the destination's name, such as a repository path or a post title. Do not introduce it with a colon or a label such as "Link:", because the icon already says it is a link.
+Place each link as [Slide text](../design.md#slide-text) says: its own paragraph in the same `column` as the content it supports. Label it with the destination's name, such as a repository path or a post title. Do not introduce it with a colon or a label such as "Link:", because the icon already says it is a link.
 
 ## Properties
 
