@@ -2,6 +2,7 @@ export type { BarEntry, BarRow, BarSection, BarSegment, BarTone } from "./bar-ch
 export { default as BarChart } from "./components/BarChart.svelte";
 export { default as CodeBlock } from "./components/CodeBlock.svelte";
 export { default as GitHubMark } from "./components/GitHubMark.svelte";
+export { default as HuggingFaceMark } from "./components/HuggingFaceMark.svelte";
 export { default as Link } from "./components/Link.svelte";
 export { default as Mermaid } from "./components/Mermaid.svelte";
 export { default as Shot } from "./components/Shot.svelte";

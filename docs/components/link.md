@@ -31,7 +31,7 @@ The `Props` type in the component carries the signature. `icon` takes any compon
 
 ## Icons
 
-Lucide has no brand icons, so `GitHubMark` draws the GitHub mark from simple-icons, which is public domain. Add another brand the same way: one component holding one path.
+Lucide has no brand icons, so `GitHubMark` and `HuggingFaceMark` draw those marks from simple-icons, which is public domain. Use a brand mark when the destination has one there, and a Lucide icon otherwise. Add another brand the same way: one component holding one path.
 
 ## Accessibility
 
