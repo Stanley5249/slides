@@ -109,7 +109,7 @@ A listing taller than the stage uses `CodeBlock` from `#lib`, which wraps long l
 - Caveats go in the notes: what an excerpt leaves out, a version difference, or that a diagram or timeline is illustrative rather than measured. Mark an omission inside code with `// ...`.
 - Break a long call between its arguments by hand, so a listing never wraps inside an identifier.
 - Show a piece of information in one form. Don't put a diagram and a table of the same steps on one slide. Mixing forms is fine when each form adds something the other can't.
-- Put each link on its own line, a `source` paragraph right under the content it supports. A leading icon is its only mark, with no color and no underline.
+- Put each link on its own line, a `source` paragraph right under the content it supports. Wrap the content and the link in one `column`, because the slide grid pushes a trailing paragraph to the bottom. The label stays in body ink with no underline, and the leading icon carries the color.
 
 ### Reason
 

@@ -135,15 +135,3 @@
   font-size: var(--deck-text-label);
   border: 1px dashed var(--deck-rule-strong);
 }
-
-/* ---------------------------------------------------------------------------
-   Source
-
-   One link on its own line, right under the content it supports, such as
-   the talk's repository under the title or a post under the claim it backs.
-   Quiet ink keeps it findable without competing with the content.
-   --------------------------------------------------------------------------- */
-
-.reveal .slides .source {
-  color: var(--deck-ink-quiet);
-}
