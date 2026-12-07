@@ -27,11 +27,11 @@ Put each link on its own line in a `source` paragraph, right under the content i
 
 ## Properties
 
-The `Props` type in the component carries the signature. `icon` takes any component with a `size` prop, which covers every Lucide icon and `GitHubMark`.
+The `Props` type in the component carries the signature. `icon` takes any component with a `size` prop, which covers every Lucide icon and the brand marks.
 
 ## Icons
 
-Lucide has no brand icons, so `GitHubMark` and `HuggingFaceMark` draw those marks from simple-icons, which is public domain. Use a brand mark when the destination has one there, and a Lucide icon otherwise. Add another brand the same way: one component holding one path.
+Lucide has no brand icons, so `GitHubMark` and `HuggingFaceMark` draw those marks. Use a brand mark when the destination has one, and a Lucide icon otherwise. A one-color mark such as GitHub's takes the icon color like a Lucide icon. Hugging Face's face reads as a blob in one color, so `HuggingFaceMark` keeps the logo's own colors. Add another brand the same way: one component holding the official mark.
 
 ## Accessibility
 
