@@ -10,16 +10,20 @@
   import BookOpen from "lucide-svelte/icons/book-open";
 </script>
 
-<Link href="https://github.com/Stanley5249/slides" icon={GitHubMark}>
-  Stanley5249/slides
-</Link>
+<p class="source">
+  <Link href="https://github.com/Stanley5249/slides" icon={GitHubMark}>
+    Stanley5249/slides
+  </Link>
+</p>
 
-<Link href="https://animotion.pages.dev/docs" icon={BookOpen}>Docs</Link>
+<p class="source">
+  <Link href="https://animotion.pages.dev/docs" icon={BookOpen}>Docs</Link>
+</p>
 ```
 
 ## Writing
 
-Set a link inside the sentence, as the noun it names. Do not introduce it with a colon or a label such as "Link:", because the icon already says it is a link.
+Put each link on its own line in a `source` paragraph, right under the content it supports, and keep it in the same block as that content so the slide grid does not push it to the bottom. Label it with the destination's name, such as a repository path or a post title. Do not introduce it with a colon or a label such as "Link:", because the icon already says it is a link.
 
 ## Properties
 

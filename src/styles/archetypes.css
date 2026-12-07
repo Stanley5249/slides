@@ -117,17 +117,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Byline
-
-   Where to find the talk, under the title slide's lede. A handle already
-   names its owner, so one link is the whole byline.
-   --------------------------------------------------------------------------- */
-
-.reveal .slides .byline {
-  color: var(--deck-ink-quiet);
-}
-
-/* ---------------------------------------------------------------------------
    Bleed
 
    A picture fills the stage and the words sit on a scrim in the lower left,

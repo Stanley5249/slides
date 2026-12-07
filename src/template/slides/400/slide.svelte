@@ -12,13 +12,13 @@
   </p>
   <p>Italics mark a <em>term</em> or a title.</p>
   <p>Code such as <code>show(step)</code> uses a monospace font.</p>
-  <p>
-    A link stays inside the sentence, like the
+  <p>A link sits on its own line under the content it supports.</p>
+  <p class="source">
     <Link
       href="https://github.com/Stanley5249/slides/blob/main/docs/design.md"
       icon={BookOpen}
     >
-      design notes
-    </Link>, and its icon marks it.
+      Design notes
+    </Link>
   </p>
 </div>

@@ -109,7 +109,7 @@ A listing taller than the stage uses `CodeBlock` from `#lib`, which wraps long l
 - Caveats go in the notes: what an excerpt leaves out, a version difference, or that a diagram or timeline is illustrative rather than measured. Mark an omission inside code with `// ...`.
 - Break a long call between its arguments by hand, so a listing never wraps inside an identifier.
 - Show a piece of information in one form. Don't put a diagram and a table of the same steps on one slide. Mixing forms is fine when each form adds something the other can't.
-- Emphasize a link only with a leading icon. Its label stays in ink, with no color and no underline.
+- Put each link on its own line, a `source` paragraph right under the content it supports. A leading icon is its only mark, with no color and no underline.
 
 ### Reason
 
@@ -147,7 +147,7 @@ Borders, strokes, and the size of a drawing are not checked, because they measur
 
 ### Rule
 
-A slide without a title row takes an archetype class on its section through `defineProps({ class })`. Use `divider` to open a section, `statement` for one claim, `metric` for one figure, and `bleed` for a picture that fills the stage. The title slide keeps the plain frame and takes a `byline` paragraph: one link to the talk under the speaker's handle. The template deck shows every archetype and layout in the order a talk tends to use them.
+A slide without a title row takes an archetype class on its section through `defineProps({ class })`. Use `divider` to open a section, `statement` for one claim, `metric` for one figure, and `bleed` for a picture that fills the stage. The title slide keeps the plain frame and takes a `source` paragraph: one link to the talk under the speaker's handle. The template deck shows every archetype and layout in the order a talk tends to use them.
 
 ```text
 divider                 statement               metric
