@@ -20,6 +20,11 @@ build *args:
 prod *args: build
     bun run build/index.js {{ args }}
 
+# Export the presentation and speaker notes as Markdown
+[group("run")]
+export-md: build
+    bun run scripts/export-md.ts
+
 # Format every source file, this justfile included
 [group("develop")]
 [parallel]
@@ -39,10 +44,15 @@ lint: _eslint _stylelint
 typecheck: _sync
     bun run svelte-check --incremental --output human
 
+# Run the script tests
+[group("develop")]
+test *args:
+    bun test {{ args }}
+
 # The fast local gate, format checks included
 [group("develop")]
 [parallel]
-check: (_oxfmt "--check") (_just-fmt "--check") typecheck lint
+check: (_oxfmt "--check") (_just-fmt "--check") typecheck lint test
 
 # The gate a change has to pass, with every embedded site checked
 [group("develop")]
