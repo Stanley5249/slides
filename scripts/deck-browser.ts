@@ -6,18 +6,13 @@
 // is not the page the room will see.
 
 import { chromium, type Page } from "playwright";
+import { buildDeck } from "./build-deck.ts";
 
 export const stage = { width: 1280, height: 720 };
 
 /** Builds the deck unless `skip` is set, and fails when there is no build. */
 export async function build(skip: boolean) {
-  if (!skip) {
-    const run = Bun.spawn(["bun", "run", "vite", "build"], {
-      stdout: "ignore",
-      stderr: "inherit",
-    });
-    if ((await run.exited) !== 0) throw new Error("The build failed.");
-  }
+  if (!skip) await buildDeck();
   if (!(await Bun.file("build/index.js").exists())) {
     throw new Error("No build/index.js. Run without --no-build.");
   }

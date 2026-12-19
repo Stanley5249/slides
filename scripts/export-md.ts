@@ -6,8 +6,12 @@
 // slide. This reads that markup and converts each Reveal section to Markdown,
 // with its speaker notes as a quote and its KaTeX as TeX source.
 
+// Usage: bun run scripts/export-md.ts [--no-build]
+
+import { parseArgs } from "node:util";
 import { parseHTML } from "linkedom";
 import TurndownService from "turndown";
+import { buildDeck } from "./build-deck.ts";
 
 // `adapter-static` writes the page to the build root, and `adapter-bun` writes
 // it under `prerendered/`.
@@ -77,6 +81,11 @@ export function toMarkdown(html: string) {
 }
 
 if (import.meta.main) {
+  const { values } = parseArgs({
+    options: { "no-build": { type: "boolean" } },
+  });
+  if (!values["no-build"]) await buildDeck();
+
   let page: string | undefined;
   for (const path of pages) {
     if (await Bun.file(path).exists()) {
@@ -85,7 +94,8 @@ if (import.meta.main) {
     }
   }
   if (!page) {
-    console.error(`No prerendered page in ${pages.join(" or ")}. Run the build first.`);
+    console.error(`No prerendered page in ${pages.join(" or ")}.`);
+    if (values["no-build"]) console.error("Run without --no-build.");
     process.exit(1);
   }
   const output = outputPath(await currentBranch());

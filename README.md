@@ -51,9 +51,11 @@ Both write under `build/` by default, which the next build clears. Pass `--no-bu
 
 ## Export Markdown
 
-Run `just export-md` to save slide text, speaker notes, and TeX as Markdown. Review the notes before sharing. The export omits layouts, diagrams, and animation steps.
+Run `bun run scripts/export-md.ts` to build the deck and save slide text, speaker notes, and TeX as Markdown. Pass `--no-build` to reuse the current build.
 
 On `deck/<group>/<name>`, the command writes `exports/<group>/<name>.md`. Otherwise it writes `exports/template.md`. Each run replaces the previous file.
+
+Review the speaker notes before sharing. The export omits layouts, diagrams, and animation steps.
 
 ## Reference
 

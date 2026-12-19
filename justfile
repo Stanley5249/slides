@@ -20,11 +20,6 @@ build *args:
 prod *args: build
     bun run build/index.js {{ args }}
 
-# Export the presentation and speaker notes as Markdown
-[group("run")]
-export-md: build
-    bun run scripts/export-md.ts
-
 # Format every source file, this justfile included
 [group("develop")]
 [parallel]
