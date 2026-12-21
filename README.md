@@ -21,6 +21,12 @@ See the [`justfile`](justfile) for more commands.
 
 The app shows the examples in `src/template/slides/` until it finds `src/slides/deck.ts`. To create a presentation, export `title` and `lang` from that file and add numbered `src/slides/<number>/slide.svelte` files. Keep the examples intact. Run `just ci` before sharing a deck.
 
+## Deck branches
+
+Use `deck/<subject>/YYYY-MM-DD-<topic>` for new presentations. Group talks by subject, even when the audience changes. For example, a database talk at a lab meeting could use `deck/databases/2026-09-02-query-planning`.
+
+Use the presentation date. If you do not know it yet, use the date you start the draft and update the name before publishing if the schedule changes.
+
 ## Check and export the rendered deck
 
 Both scripts build the deck, serve it, and drive headless Chromium through [Playwright](https://playwright.dev/). Install the browser once per machine:
@@ -53,7 +59,7 @@ Both write under `build/` by default, which the next build clears. Pass `--no-bu
 
 Run `bun run scripts/export-md.ts` to build the deck and save slide text, speaker notes, and TeX as Markdown. Pass `--no-build` to reuse the current build.
 
-On `deck/<group>/<name>`, the command writes `exports/<group>/<name>.md`. Otherwise it writes `exports/template.md`. Each run replaces the previous file.
+The export path follows the branch name. For example, `deck/databases/2026-09-02-query-planning` produces `exports/databases/2026-09-02-query-planning.md`. For branches outside `deck/<subject>/<name>`, the command writes `exports/template.md`. Each run replaces the previous file.
 
 Review the speaker notes before sharing. The export omits layouts, diagrams, and animation steps.
 

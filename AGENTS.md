@@ -15,8 +15,13 @@
 
 ## Decks
 
-- Keep `main` template-only.
-- Keep each presentation on a `deck/<group>/<name>` branch.
+- Keep `main` template-only. It tracks the public `slides` repository, so keep private names, links, notes, and assets out of its commits.
+- Work on `main` for shared documentation, tooling, and template changes.
+- Switch to a deck branch only when working on that presentation.
+- Start each presentation from `main`. Follow the [deck branch naming guide](README.md#deck-branches).
+- Do not create new merge commits. Leave published merges in place. Rebase active decks onto `main` when it changes. Never merge a deck into `main`. Leave finished decks unchanged.
+- Push deck branches only to a private remote. Check the remote's visibility before pushing. If there is no private remote, keep the branch local.
+- After rebasing a pushed deck, get approval and push with `--force-with-lease`.
 
 ## Dependencies
 
