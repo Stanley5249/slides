@@ -3,7 +3,7 @@
 ## Documents
 
 - For slide content, layout, or visual changes, read [Design](docs/design.md).
-- For code, styles, or presentation mechanics, also read [Implementation](docs/implementation.md).
+- For code, styles, or slide navigation, also read [Authoring](docs/authoring.md).
 - When using or changing a shared component, read its page in the [component reference](docs/components/README.md).
 
 ## Commands
@@ -43,5 +43,5 @@ After changes or during review:
 
 - Check the change against these instructions and the documents relevant to the task.
 - Run `just check` for code or style changes. For documentation-only changes, run `bun run oxfmt --check` with the changed file paths.
-- For visual changes, run `bun run scripts/screenshot.ts` with the affected slide numbers, and read its overflow report and PNGs. See [implementation checks](docs/implementation.md#checks) for neighboring slides and embedded sites.
+- After a visual change, run `bun run scripts/screenshot.ts` with the slide numbers you changed. Read the overflow report and inspect the screenshots. See [additional checks](docs/authoring.md#checks) for neighboring slides and embedded sites.
 - Apply the `unslop` skill to documentation and deck text when it is available.

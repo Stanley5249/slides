@@ -1,6 +1,8 @@
 # Link
 
-`Link` sets a link with an optional icon before its label. The label stays in ink and the icon carries the link color, so the link reads as text first. The icon is the only mark a link gets: no underline, also on hover, so give every link an icon. `Link` opens HTTP(S) addresses in another tab. The shared presentation layer also opens external HTTP(S) links in another tab, including plain anchors and linked images. Same-origin links and page anchors keep their normal behavior; an explicit `target` overrides the shared default.
+Give each `Link` an icon. The label looks like ordinary text, even when the pointer is over it. The colored icon helps people recognize the link.
+
+`Link` opens URLs that start with `http:` or `https:` in a new tab so the presenter can return to the same slide. The deck also opens external links in a new tab for plain anchors and linked images. For those links, an explicit `target` takes priority. Links within the site and page anchors keep their usual behavior.
 
 ## Usage
 
@@ -26,15 +28,15 @@
 
 ## Writing
 
-Place each link as [Slide text](../design.md#slide-text) says: its own paragraph in the same `column` as the content it supports. Label it with the destination's name, such as a repository path or a post title. Do not introduce it with a colon or a label such as "Link:", because the icon already says it is a link.
+Put each link in its own paragraph. Keep it in the same `column` as the text or figure it supports. Otherwise, the slide grid may push the link to the bottom. Name the destination in the label.
 
 ## Properties
 
-The `Props` type in the component carries the signature. `icon` takes any component with a `size` prop, which covers every Lucide icon and the brand marks.
+See `Props` in `Link.svelte` for the full list of properties. The `icon` component must accept a `size` prop.
 
 ## Icons
 
-Lucide has no brand icons, so `GitHubMark` and `HuggingFaceMark` draw those marks. Use a brand mark when the destination has one, and a Lucide icon otherwise. A one-color mark such as GitHub's takes the icon color like a Lucide icon. Hugging Face's face reads as a blob in one color, so `HuggingFaceMark` keeps the logo's own colors. Add another brand the same way: one component holding the official mark.
+Use a brand icon when available. Otherwise, choose a Lucide icon. Lucide does not include brand logos, so the project provides `GitHubMark` and `HuggingFaceMark`. GitHub uses the link color. Hugging Face keeps its original colors because the face is hard to recognize in one color. Add each new logo as a separate component.
 
 ## Accessibility
 

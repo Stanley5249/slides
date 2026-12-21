@@ -1,166 +1,86 @@
 # Design
 
-This template is for technical talks presented in a room. The audience reads from a distance and cannot scroll back. Each slide should make one claim and show only the information needed to support it.
+Check the slides from the back of the room. Make sure people can read the labels and follow the examples without zooming in.
 
-This document covers content, visual choices, and interaction behavior. See [Implementation](implementation.md) for runtime details, CSS ownership, and checks.
+Follow the presenter's instructions if they differ from the template examples. See [Authoring](authoring.md) for how to build and test the slides.
 
-## Theme
+## Outline
 
-Choose one Catppuccin flavor and commit that choice with the deck. Do not add a runtime theme switch or follow `prefers-color-scheme`.
+Plan the order of the talk before writing individual slides. If the presenter has no order in mind, start with what the audience already knows. For a talk about a tool, explain the problem it solves first.
 
-The presenter knows the room lighting before the talk. A runtime preference cannot account for the projector or the room.
+For example, when you describe a slow request, start with what the user did and how long the request took. Show the trace ID only if the audience needs it to find the request.
 
-## Color roles
-
-Components use semantic roles from `src/styles/theme.css`. They do not use Catppuccin palette tokens directly.
-
-| Role                                     | Use                                       |
-| ---------------------------------------- | ----------------------------------------- |
-| `--deck-canvas`                          | Slide background                          |
-| `--deck-panel`                           | Dialogs and error reports                 |
-| `--deck-veil`                            | Modal backdrop                            |
-| `--deck-hover`                           | Interactive hover state                   |
-| `--deck-scrim`                           | Words set over a full-bleed picture       |
-| `--deck-ink`                             | Body text and table values                |
-| `--deck-ink-quiet`                       | Captions, list markers, slide counter     |
-| `--deck-mark`                            | Bullets, chevrons, and diagram lines      |
-| `--deck-rule`, `--deck-rule-strong`      | Separators and table structure            |
-| `--deck-primary`, `--deck-secondary`     | Primary and secondary accents             |
-| `--deck-heading`                         | Slide titles                              |
-| `--deck-icon`                            | Icons beside words                        |
-| `--deck-link`                            | Links and the current state               |
-| `--deck-strong`, `--deck-em`             | Emphasis in prose                         |
-| `--deck-code`, `--deck-code-ground`      | Inline and block code, and its background |
-| `--deck-focus`                           | Focus ring                                |
-| `--deck-ok`, `--deck-warn`, `--deck-bad` | Meaning attached to the underlying data   |
-
-A palette color changes meaning between light and dark flavors. A semantic role keeps the component's intent stable. Color should support information already present in text or structure instead of carrying meaning alone.
-
-Limit text to two accent colors. Use mauve as the primary and peach as the secondary. The purple and orange accents distinguish the two levels of emphasis; additional accents weaken that hierarchy. Dark flavors use lavender as the primary because it makes titles more legible on a dark background than mauve.
-
-Use Latte's shipped colors. Against its base, mauve has a contrast ratio of 4.79:1 and peach 2.64:1. Peach falls below WCAG's 3:1 requirement for large text, so use it only on words also emphasized by font weight. Keep text, marks, and rules legible in every flavor. Check a Latte deck on the projector before a talk and choose a dark flavor if the contrast is insufficient.
-
-## Typography
-
-Use Fredoka for titles, Atkinson Hyperlegible Next for prose, and Atkinson Hyperlegible Mono for code and inline identifiers. Choose sizes and spacing from the scales in `src/styles/overrides.css`.
-
-Atkinson was drawn for low vision readers, and its monospace shares the prose face's proportions, so identifiers match the height of the surrounding prose. A short type and spacing scale keeps slides consistent. Local adjustments can create separate sizing and spacing conventions.
-
-Titles and prose use limited line widths to reduce eye movement across a wide screen. Inline identifiers and code blocks use the same `--deck-code-ground` background. The related monospace can resemble italic prose. The background distinguishes inline identifiers and keeps code blocks visually separate from prose.
-
-## Layout
-
-A slide has a title followed by one content area. Use `column` for stacked content, a `cols` variant for two columns, and an `ol` with `steps` for a process whose order matters. Use `pairs` for names beside what they name. Split a four-cell comparison across slides when the cells do not have an obvious reading order.
-
-Title a deck slide with a noun phrase that names its topic, and state the claim as a sentence in the content. The template's titles are imperatives instead, because each of its slides teaches a technique.
-
-When content does not fit, trim words and blank lines first, then move the rest to a vertical child slide. Never shrink the type to make room.
-
-```text
-+----------------------------------------------------+
-| Title                                              |
-|                                                    |
-| +------------------------------------------------+ |
-| | One content area                               | |
-| +------------------------------------------------+ |
-+----------------------------------------------------+
-```
-
-A stable frame reduces layout decisions and gives the audience a predictable reading order. Fractional columns adapt to the stage without fixed component widths.
-
-Use the wide gap below the title so content starts at the same height on every slide. Keep this top alignment on sparse slides. Leave empty space below short content instead of stretching tables or diagrams.
-
-Use the `caption` class for the one-line description of what a step changed. Its styling matches a left-aligned figure caption.
-
-A listing taller than the stage uses `CodeBlock`, which wraps long lines and scrolls inside its own area, so the listing stays on one slide.
+If a detail slows down the talk, ask the presenter whether to keep it, move it to an appendix, or leave it out. Add an appendix only if the presenter wants one.
 
 ## Slide text
 
-- Nothing sits between the title and the content area. A subtitle, a source path, or an API version goes in the notes or in a code comment.
-- Label each element once, where it is drawn. Leave out sublabels that restate a label, role suffixes on headers, and a legend for marks that can be labeled in place.
-- Caveats go in the notes: what an excerpt leaves out, a version difference, or that a diagram or timeline is illustrative rather than measured. Mark an omission inside code with `// ...`.
-- Break a long call between its arguments by hand, so a listing never wraps inside an identifier.
-- Show a piece of information in one form. Don't put a diagram and a table of the same steps on one slide. Mixing forms is fine when each form adds something the other can't.
-- Put each link in its own paragraph right under the content it supports. Wrap the content and the link in one `column`, because the slide grid pushes a trailing paragraph to the bottom. Use body ink with no underline for the label. Apply color to the leading icon.
+Use a short noun phrase for the title. For example, use "Request latency" for a slide about response times. Use a question only when you want the audience to think about the answer before you show it. The template uses titles like "Start a deck" because it teaches a task.
 
-The audience reads every word on the slide. Caveat footers and duplicate labels take reading time away from the claim. The presenter can explain caveats when they matter.
+A diagram or example can explain how a system works. If the diagram already shows the steps, skip the list of steps.
 
-The style requirements in a deck's brief take precedence over the template examples. Review each text run outside the title, body, and code. Each needs a reason that the visual alone cannot provide.
+On a results slide, state the conclusion and show the evidence. Keep details that change the conclusion on the same slide. For example, if a method wins only when you exclude failed runs, show the results with and without those runs.
 
-## Authoring order
+Use the glossary for the project you are presenting. If there is no glossary or a term is unclear, check the original paper, specification, or code. Use the same name for the same concept throughout the talk. If two terms sound similar, use an example to show the difference.
 
-Write the content before choosing its presentation:
+Put file paths, version numbers, and other background details in the speaker notes unless the audience needs them to understand the slide. See [Link](components/link.md) for how to cite a source.
 
-1. Write the claim, and decide what the audience must see to believe it. Supporting detail goes in the notes.
-2. Pick the frame or archetype, then a layout class for the content area.
-3. Write plain elements inside it: headings, paragraphs, lists, tables, code, and figures.
-4. For an interactive slide, define its states and transitions before drawing it. Show only the current state.
-5. Draw SVG only for real geometry, such as a chip floor plan or a timeline. Layout classes place everything else, labels and controls included.
+## Comparisons
 
-The layout classes and scales keep layout decisions consistent across slides, including slides written by different people or agents. Each slide-specific value can disagree with neighboring slides.
+- Use a table when the audience needs exact values. Give each column a unit where needed. Use horizontal lines to separate groups of rows. Use a list for facts that have little in common.
+- Use a chart to show how much a value changed. Use the same scale across charts that people will compare. Label the baseline, units, and time period. Say when numbers are examples rather than measurements.
+- Check what each measurement includes. A program can finish sooner because it starts faster, even if it processes the same number of requests per second. Show startup time and processing time separately when the difference matters.
 
-## Archetypes
+## Visual hierarchy
 
-A slide without a title row uses an archetype. Use `divider` to open a section, `statement` for one claim, `metric` for one figure, and `bleed` for a picture that fills the stage. The title slide keeps the plain frame and takes one paragraph with a link to the talk under the speaker's handle. The template deck shows every archetype and layout in the order a talk tends to use them.
+Choose what people should notice first. In a chart that compares two methods, put the values side by side and highlight the difference. If the title, labels, and every value all stand out, the audience has to search for the result.
 
-```text
-divider                 statement               metric
-+-------------------+   +-------------------+   +-------------------+
-|  ##               |   |                   |   |                   |
-|   #  Section name |   |  One claim, set   |   |  1280 x 720       |
-|   #  One line     |   |  large.           |   |  What it means    |
-|  ###              |   |  Support          |   |                   |
-+-------------------+   +-------------------+   +-------------------+
-```
+Keep lines short enough that readers can find the next line easily. If a paragraph spans the whole slide, shorten it or narrow the text column. Use the same size for labels across slides. Shrinking one label can make it look less important than the others.
 
-Pacing slides do not show evidence and do not need a separate heading above their content. The template uses oversized marks only for section numbers, which show the talk's sequence.
+## Layout
 
-Each archetype centers its content on the stage and styles the first paragraph as the subject.
+Put a title above the content on most slides. A consistent layout helps people find the next point quickly. Change the layout to introduce a topic or pause on a result.
 
-## Content and interfaces
+- Use a section divider when the talk moves to a new topic. A single example rarely needs its own divider.
+- Give a sentence its own slide when the audience needs time to consider it before the next example.
+- Feature one number when its meaning is clear with a short label and a baseline. If the result depends on several conditions, keep the comparison visible.
+- Fill the slide with an image when people need to see details across the whole picture. Keep text away from the area you want them to inspect.
 
-Show screenshots and diagrams without decorative cards. Give interactive viewers and error reports a consistent panel, border, and shadow.
+### Space and alignment
 
-A screenshot or diagram is evidence. A viewer is an interface. Their visual treatment should make that difference clear.
+A slide with a one-line heading has about 1150 by 530 pixels for content. Allow space for 24 px body text and 18 px labels when planning a figure. See the [template sizes](../src/styles/overrides.css).
 
-Tables use horizontal rules only. Sequence markers and labels appear only when they communicate order or hierarchy. Rendering failures display a visible panel and the complete error message instead of leaving an empty area.
+Even a chart with three bars may need the full slide width if the labels are long. Cut text that repeats the chart. If the slide is still too full, split it and keep the original font size.
 
-An interactive viewer shows its state through its pressed control and its drawing. Omit a separate title row or instruction line. Use at most one caption line to describe what the last step changed.
+Start the content directly below the title. Move extra subtitles to the notes. Keep titles and content aligned across slides. Leave empty space below short sections. Use two columns to compare items side by side. If readers cannot tell where to start in a grid, show one part at a time.
 
-## Diagrams
+Keep essential steps in the main talk. Put optional demos below their introductions. If the presenter wants an appendix, put it below the closing slide. Include a link on the slide that introduces a live demo. The presenter can then open the site in a browser if it fails to load inside the slide.
 
-A component that recurs across slides keeps one drawing, one tool, and one scale. Mute or leave out the parts that play no role in the slide's operation. Show an official figure only at a size where its text is legible, or crop it to the part the slide discusses.
+## Figures
 
-The audience recognizes a component by its shape. Changing the drawing tool or scale forces the audience to identify it again. A figure must be legible to support the slide's claim.
+Check each figure on the 1280 by 720 slide with the title and text in place. Check that the smallest label and the thinnest line are still clear.
 
-Choose Mermaid or a Svelte SVG component for a concept once per deck. Reuse that drawing across slides.
+If a figure has too much detail, crop it to the part you want to explain. Keep the labels and scale. If people need to see where that part fits, show the whole figure first and point out the area you will enlarge.
 
-## Motion
+Choose a readable theme in the source app before taking a screenshot. Keep the original colors in the slide.
 
-Start motion with a presenter action and explain one state change. Use an immediate undo when replaying the change backward adds no information. Respect `prefers-reduced-motion`. Reserve space for hidden step content so revealing it does not move surrounding content. Give each stepped listing a one-line caption that names what the step changes.
+When the same diagram appears on several slides, keep each object in the same place and at the same size. Dim the parts that are not active. Put labels next to the objects they describe. Use a legend if the labels would cover the data.
 
-The presenter controls the speaking pace. Replaying an explanation while moving back delays navigation without adding information. The caption tells the audience what changed before they read the code.
+## Theme and typography
 
-## Accessibility
+Choose one Catppuccin theme for the room and save it with the deck. A theme that looks good on a laptop can be hard to read on a projector. Check faint labels, thin lines, and colored text. Peach text on the Latte background can be hard to see. Try a darker theme if needed.
 
-- Keep keyboard focus visible.
-- Make every pointer action available from the keyboard.
-- State pan and zoom controls in accessible text.
-- Stop keyboard events inside a viewer before Reveal handles them.
-- Describe what an image shows instead of stating that it is an image.
+Titles and link icons use the primary color. Use `<strong>` to highlight important words in the secondary color. Limit text to these two accents so readers can find the important words quickly. Add labels or shapes so people can still tell items apart if the colors look alike. Keep the template fonts. The text and code fonts belong to the same family, so inline code blends into a sentence. The background helps readers recognize it as code.
 
-The presentation runtime and interactive viewers share the same keyboard. Without explicit event and focus handling, an action inside a viewer can also navigate the deck.
+## Code
 
-## Rendered content
+Use code from the project. Mark skipped lines with `// ...`. Break long calls between arguments. Keep both lines in view when the audience needs to compare them. Use scrolling only when the presenter plans to walk through a longer example.
 
-### Code
+## Motion and interaction
 
-Code blocks match the deck's flavor. Trim excerpts from real files when needed for readability. Record omissions in the slide's notes so the presenter can explain the full source.
+Before adding animation, decide what each step should show. For example, when a request moves between two services, keep both services in place and move the request. Check what people see when the presenter goes back a step.
 
-### Screenshots
+Let the presenter advance one step at a time. Leave room for content that appears later so the rest of the slide stays in place. When code changes, explain the change in a one-line caption. Skip the reverse animation if it adds no information.
 
-Screenshots keep the colors produced by the source application. Capture them at the contrast needed for projection instead of recoloring them in the deck.
+Show diagrams and screenshots directly on the slide. A border around a screenshot can make it look like a live control. Use a panel to separate controls and error messages from the content they affect. When someone selects an item, highlight it in both the controls and the diagram. If the diagram fails to load, show the error where the diagram would appear.
 
-### Embedded sites
-
-Place a live site one slide below an intro slide that links to it. The intro prepares the audience for the site. Use its link to open the site separately if it fails to load in a frame or on the venue's network.
+Make every mouse action available from the keyboard. Show which control has focus. Describe the pan and zoom controls in text for screen readers. Describe the main point of each image in its alternative text. Check that people can follow the steps with reduced motion turned on.

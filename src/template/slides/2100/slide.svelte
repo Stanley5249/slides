@@ -7,10 +7,9 @@
 
   <div class="column">
     <ul>
-      <li><code>docs/design.md</code> gives each rule and its reason.</li>
-      <li>
-        <code>docs/components</code> documents Link, Mermaid, Shot, Tex, and Zoom.
-      </li>
+      <li><code>docs/design.md</code> helps you plan what to show.</li>
+      <li><code>docs/authoring.md</code> explains how to build slides.</li>
+      <li><code>docs/components/</code> shows how to use shared components.</li>
       <li><code>just ci</code> checks the deck before a talk.</li>
     </ul>
 

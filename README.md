@@ -29,13 +29,13 @@ Use the presentation date. If you do not know it yet, use the date you start the
 
 ## Check and export the rendered deck
 
-Both scripts build the deck, serve it, and drive headless Chromium through [Playwright](https://playwright.dev/). Install the browser once per machine:
+The screenshot and PDF scripts build the deck and start a local server. They open the deck in Chromium with [Playwright](https://playwright.dev/). Install the browser once per machine:
 
 ```sh
 bun run playwright install chromium-headless-shell
 ```
 
-Capture slides at 1280x720 at their last fragment, and list any slide whose content runs past the stage. The script exits with 1 when one does. Name slides as the counter shows them, such as `3` or `3.2`, or omit them to capture all.
+The screenshot script captures each slide at 1280x720 after the last step. Use the numbers shown on the slides, such as `3` or `3.2`. Leave out the numbers to capture all slides. If content extends beyond a slide, the script lists the slide number and exits with code 1.
 
 ```sh
 bun run scripts/screenshot.ts [slide ...] [--out <dir>]
@@ -53,7 +53,7 @@ The PDF differs from the live deck:
 - Reveal prints without running Animotion actions. A slide driven by `Action`, such as stepped code, prints its first step.
 - Content in `Zoom`, including Mermaid diagrams, prints at its preview size. Crop or split a figure whose labels need the zoom viewer.
 
-Both write under `build/` by default, which the next build clears. Pass `--no-build` to reuse the current build, which leaves the commit out of the PDF's name.
+Both scripts save files in `build/` by default. The next build clears this directory. Pass `--no-build` to reuse the current build. With this option, the PDF file name omits the commit ID.
 
 ## Export Markdown
 
@@ -66,4 +66,5 @@ Review the speaker notes before sharing. The export omits layouts, diagrams, and
 ## Reference
 
 - [Design guidance](docs/design.md)
+- [Building and checking slides](docs/authoring.md)
 - [Component reference](docs/components/README.md)

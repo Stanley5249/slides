@@ -28,7 +28,7 @@
    Sizes are pixels at Reveal's stage, which Reveal scales to the window. The
    viewport chrome sits outside `.slides` in chrome.css and is never scaled.
 
-   Colors come from the roles in theme.css. See docs/design.md for both.
+   See theme.css for color roles and the scales below for spacing and type.
    --------------------------------------------------------------------------- */
 
 /* These spacing steps were calibrated for the 1280x720 stage. Shared layouts
