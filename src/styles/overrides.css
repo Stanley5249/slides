@@ -270,59 +270,42 @@ html.reveal-print .reveal .slides section:not(.stack) {
 /* ---------------------------------------------------------------------------
    Tables
 
-   Booktabs, the convention every paper in this field already uses: a rule above
-   the head, one below it, one under the last row, and nothing vertical.
-   Animotion draws a hairline under every cell, which is most of what these
-   rules are undoing.
+   Quiet column names over plain rows, with one hairline between rows and none
+   around the outside. The values are the only thing in full ink, so they are
+   what people read first. Animotion draws a line under every cell and
+   `reveal.css` centers the table, and these rules replace both.
    --------------------------------------------------------------------------- */
 
-/* Sized to its content, not to its column. Stretched to the full width, a
-   table of short cells puts all the slack between the words and reads as
-   sparser than the prose beside it. `reveal.css` centers a table with auto
-   inline margins, and every other block on a slide starts at the same left
-   edge, so this one does too. */
+/* As wide as its content and on the left edge of the title. A full-width table
+   of short cells leaves the values too far apart to read across. */
 .reveal .slides table {
   width: fit-content;
   max-width: 100%;
   margin-inline: 0;
 }
 
-/* The head is set in the same type as the rows it labels. Booktabs separates
-   with rules, so a second typographic system on top of them is one distinction
-   too many. */
-.reveal .slides thead th {
-  padding: 12px 18px 10px;
-  font-weight: 600;
-  border-top: 1.5px solid var(--deck-rule-strong);
-  border-bottom: 1px solid var(--deck-rule);
-}
-
-/* Alignment is left to Animotion and to the deck, so a cell can still take a
-   Tailwind utility for a column of numbers.
-
-   8px holds a one-line row at 58px against a 42px line of prose. The head is
-   given more, because it has a rule on either side of it. */
-.reveal .slides tbody th,
-.reveal .slides tbody td {
-  padding: 8px 18px;
+/* The gap between columns belongs to the cell on its left, so the first column
+   starts at the title's edge and the lines run without a break. */
+.reveal .slides :is(th, td) {
+  padding: 12px var(--deck-gap-wide) 12px 0;
   font-weight: inherit;
   vertical-align: baseline;
   border: 0;
 }
 
-.reveal .slides tbody tr:last-child th,
-.reveal .slides tbody tr:last-child td {
-  border-bottom: 1.5px solid var(--deck-rule-strong);
-}
-
-.reveal .slides th:first-child,
-.reveal .slides td:first-child {
-  padding-left: 0;
-}
-
-.reveal .slides th:last-child,
-.reveal .slides td:last-child {
+.reveal .slides :is(th, td):last-child {
   padding-right: 0;
+}
+
+.reveal .slides thead th {
+  padding-top: 0;
+  padding-bottom: 10px;
+  color: var(--deck-ink-quiet);
+  font-size: var(--deck-text-label);
+}
+
+.reveal .slides tbody :is(th, td) {
+  border-top: 1px solid var(--deck-rule);
 }
 
 /* A column of numbers is read down, not across, so it is set right-aligned in
