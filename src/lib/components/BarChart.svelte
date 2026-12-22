@@ -92,7 +92,7 @@
   .bar-rows {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
-    gap: var(--deck-gap-snug) var(--deck-gap-tight);
+    gap: var(--deck-gap-tight) var(--deck-gap);
     align-items: center;
   }
 
@@ -102,10 +102,6 @@
 
   .value-column .bar-value {
     padding-left: 0;
-    text-align: right;
-  }
-
-  .bar-label {
     text-align: right;
   }
 
@@ -129,7 +125,7 @@
   .bar-segment {
     flex: none;
     min-width: 2px;
-    height: 1.1em;
+    height: 0.8em;
   }
 
   .bar-break {

@@ -26,10 +26,12 @@
   ];
 </script>
 
-<BarChart {rows} max={20} valueColumn caption="Build time, lower is better." />
+<BarChart {rows} max={20} valueColumn />
 ```
 
-The template slide `src/template/slides/1750` shows sections and a cut bar.
+Each value follows its bar. Set `valueColumn` when a row has a `limit` outline, because the value would otherwise sit at the end of the outline.
+
+To split the rows into groups, add an entry such as `{ section: "Cold cache" }` above each group.
 
 ## Properties
 
@@ -41,4 +43,4 @@ The `Props` type in the component and the types in `src/lib/bar-chart.ts` carry 
 
 ## Accessibility
 
-The chart is a `figure`, and `caption` becomes its `figcaption`. Every label and value is text that a screen reader reads in row order. The bars and the cut mark carry no text of their own, so the `text` of each row must state its value.
+The chart is a `figure`. The optional `caption` becomes its `figcaption`. Every label and value is text that a screen reader reads in row order. The bars and the cut mark carry no text of their own, so the `text` of each row must state its value.
