@@ -15,11 +15,12 @@
   background-color: var(--deck-rule);
 }
 
-/* Reveal recolors the arrows once it decides the background is light or dark,
-   which is a class further than the first selector here reaches. */
+/* The audience never uses the arrows, so they stay fainter than any content.
+   Reveal recolors them once it decides the background is light or dark, which
+   is a class further than the first selector here reaches. */
 .reveal-viewport .reveal .controls,
 .reveal-viewport .reveal:is(.has-light-background, .has-dark-background) .controls {
-  color: var(--deck-mark);
+  color: var(--deck-rule);
 }
 
 .reveal-viewport .reveal .controls .enabled:hover {

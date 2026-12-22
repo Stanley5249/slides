@@ -179,9 +179,7 @@
        wide content blows the column out instead of honoring its own max-width. */
     display: flex;
     flex-direction: column;
-    justify-content: center;
     width: 100%;
-    min-height: var(--deck-slot-min);
     overflow: hidden;
     color: var(--deck-ink);
   }

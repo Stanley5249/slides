@@ -51,7 +51,7 @@
 
 <style>
   /* The frame is the picture. A height and an auto width size the box to what is actually drawn,
-     so a capped screenshot leaves no empty box beside itself; overrides.css then centers it. */
+     so a capped screenshot leaves no empty box beside itself. */
   figure {
     width: fit-content;
     max-width: 100%;

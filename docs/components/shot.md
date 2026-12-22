@@ -9,11 +9,7 @@
   import { Shot } from "#lib";
 </script>
 
-<Shot
-  src="/profiler.png"
-  alt="The profiler with the hot path selected"
-  caption="Two thirds of the run is in one kernel."
-/>
+<Shot src="/profiler.png" alt="The profiler with the hot path selected" />
 ```
 
 Give `height` when the picture should be sized rather than fill its column. The width follows the picture, so a capped screenshot leaves no empty box beside itself:
@@ -32,4 +28,4 @@ An `onerror` on the picture swaps it for a dashed slot holding the alt text and 
 
 ## Accessibility
 
-`alt` is required, because a picture with nothing to say for itself is either decoration, which this template does not put on a slide, or evidence that a screen reader cannot reach. The caption is a `figcaption` and reads as part of the figure, so it says what the picture shows rather than repeating the alt.
+`alt` is required, because a picture with nothing to say for itself is either decoration, which this template does not put on a slide, or evidence that a screen reader cannot reach. The optional `caption` is a `figcaption` and reads as part of the figure, so it says what the picture shows rather than repeating the alt.

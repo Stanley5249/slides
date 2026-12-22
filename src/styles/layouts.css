@@ -9,10 +9,9 @@
 /* ---------------------------------------------------------------------------
    Rows and columns
 
-   `column` stacks blocks. `cols` provides the three shared two-column splits.
-   Fractions adapt to the stage, and the 2.2:1 split leaves the supporting
-   column about one third of the available width. A deck can define a more
-   complex comparison when its content supplies a clear reading order.
+   `column` stacks blocks, and almost every slide needs only that. `cols` puts
+   two things of equal weight side by side, so it has one split. Text about a
+   figure goes above the figure instead of beside it.
    --------------------------------------------------------------------------- */
 
 .reveal .slides .column {
@@ -21,19 +20,17 @@
   gap: var(--deck-gap);
 }
 
+/* A label belongs to the block under it, so it sits closer to that block than
+   to the one above. */
+.reveal .slides .column > h3 {
+  margin-bottom: calc(var(--deck-gap-tight) - var(--deck-gap));
+}
+
 .reveal .slides .cols {
   display: grid;
-  grid-template-columns: 2.2fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: var(--deck-gap-wide);
   align-items: start;
-}
-
-.reveal .slides .cols.even {
-  grid-template-columns: 1fr 1fr;
-}
-
-.reveal .slides .cols.narrow-first {
-  grid-template-columns: 1fr 2.2fr;
 }
 
 /* A grid item's automatic minimum size is its content width, which lets a wide
@@ -42,75 +39,46 @@
   min-width: 0;
 }
 
-/* A table narrower than its column is centered in it. The same table in a `column`
-   keeps the left edge, because prose above or below has already set one, while
-   a column often holds nothing else to line up with.
-
-   A code block is not on this rule. It is read a line at a time, so it belongs
-   to the left edge the way prose does, and centering it costs a slide its only
-   alignment when the code is what the first column holds. */
-.reveal .slides .cols > table {
-  margin-inline: auto;
-}
-
 /* ---------------------------------------------------------------------------
-   Steps
+   Divider
 
-   An ordered list laid across the stage, for a process whose order is the
-   point. Each step hangs from a rule, and the rules read as one line broken
-   into stages. The number is the list's own counter, so the markup stays an
-   `ol` for a screen reader. Use a plain list when the order does not matter.
+   The section number beside the section name. The appendix has no number,
+   because it comes after the talk. A slide opts in from its module script:
+
+     export const props = defineProps({ class: "divider" });
+
+   The frame rule repeats the selector of the frame in overrides.css and adds
+   the class, so it outweighs the frame without depending on file order.
    --------------------------------------------------------------------------- */
 
-.reveal .slides ol.steps {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: var(--deck-gap);
-  max-width: none;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
+.reveal-viewport .reveal .slides section.divider:not(.stack) {
+  grid-template-rows: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--deck-gap-wide);
+  align-content: center;
 }
 
-/* Outweighs the gap lists put between their items. */
-.reveal .slides ol.steps > li {
-  margin: 0;
-  padding-top: var(--deck-gap-tight);
-  border-top: 2px solid var(--deck-rule-strong);
-  counter-increment: step;
+/* The section name sits level with the middle of the numeral. The frame hangs
+   every child from the top, so this repeats its selector with the class. */
+.reveal .slides section.divider:not(.stack) > * {
+  align-self: center;
 }
 
-.reveal .slides ol.steps > li::before {
-  display: block;
-  margin-bottom: var(--deck-gap-tight);
-  color: var(--deck-ink-quiet);
+.reveal .slides .divider > .numeral {
+  /* Fredoka has no tabular figures, so a fixed width is what keeps the section
+     name at one place on every divider. 0.6em holds its widest digit. */
+  width: 0.6em;
+  color: var(--deck-heading);
   font-weight: 600;
-  font-size: var(--deck-text-heading);
+  font-size: 176px;
   font-family: var(--deck-heading-face);
-  line-height: 1;
-  content: counter(step);
+  line-height: 0.8;
 }
 
-/* ---------------------------------------------------------------------------
-   Pairs
-
-   Names beside what they name, such as a role beside its code or a layer
-   beside its parts. The children alternate name and value, and the name
-   column takes its widest name, so every value starts at one edge without a
-   width chosen per slide. A `dl` keeps the pairing for a screen reader.
-   Baselines line up a name with the first line of a code block beside it.
-   --------------------------------------------------------------------------- */
-
-.reveal .slides .pairs {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--deck-gap-tight) var(--deck-gap);
-  align-items: baseline;
-}
-
-.reveal .slides .pairs > dt {
-  font-weight: 600;
+/* A name with no number stands alone, so it takes the size of the deck title. */
+.reveal .slides .divider > h2:only-child {
+  grid-column: 1 / -1;
+  font-size: var(--deck-text-title);
 }
 
 /* ---------------------------------------------------------------------------

@@ -8,9 +8,7 @@
 
    Latte is used as shipped. Mauve and peach are the only accents set as text:
    purple and orange sit across the wheel from each other, so two are enough
-   for a clear hierarchy, and more would each say less. Measured against
-   latte's base: mauve 4.79, peach 2.64. Peach is under the 3:1 bar for large
-   text, so it only marks words that also carry weight. */
+   for a clear hierarchy. */
 
 :root {
   /* Surfaces. The canvas is the slide; the panel is the one step up a dialog
@@ -19,29 +17,27 @@
   --deck-panel: var(--catppuccin-color-mantle);
   --deck-veil: var(--catppuccin-color-crust);
   --deck-hover: var(--catppuccin-color-surface0);
-  /* The canvas laid over a picture, so words keep their contrast on any
-     image without hiding what is under them. */
-  --deck-scrim: color-mix(in srgb, var(--deck-canvas) 94%, transparent);
 
   /* Ink. Two weights of text and one for marks that carry no words. */
   --deck-ink: var(--catppuccin-color-text);
   --deck-ink-quiet: var(--catppuccin-color-subtext1);
   --deck-mark: var(--catppuccin-color-overlay2);
 
-  /* Rules. The hairline separates, the strong rule structures a table. Both
-     are drawn, not read, and a projector loses anything under 3:1. */
+  /* Rules. The hairline separates rows and groups, and people can read a table
+     without it. The strong rule draws boxes, so it stays above 3:1. */
   --deck-rule: var(--catppuccin-color-surface1);
   --deck-rule-strong: var(--catppuccin-color-overlay2);
 
   /* Palette. The primary carries titles and anything that can be acted on;
-     the secondary is its complement, for the word the speaker leans on. */
+     the secondary is its complement, for the word the speaker leans on. Plain
+     peach has a contrast of only 2.6:1 on a light canvas, so a little
+     ink brings it to 3.1:1, just above the 3:1 that large text needs. */
   --deck-primary: var(--catppuccin-color-mauve);
-  --deck-secondary: var(--catppuccin-color-peach);
+  --deck-secondary: color-mix(in srgb, var(--catppuccin-color-peach) 85%, var(--deck-ink));
 
   /* States. Meaning attached to the underlying data, from the style guide's
      own mapping. Never set as prose. */
   --deck-ok: var(--catppuccin-color-green);
-  --deck-warn: var(--catppuccin-color-yellow);
   --deck-bad: var(--catppuccin-color-red);
 
   /* Styles. */
@@ -57,10 +53,12 @@
 }
 
 /* Lavender carries a title against a dark canvas better than mauve does. The
-   two ink steps move one step lighter to keep their distance from the text. */
+   two ink steps move one step lighter to keep their distance from the text.
+   Peach is bright enough there as it is. */
 :root:is(.frappe, .macchiato, .mocha) {
   --deck-ink-quiet: var(--catppuccin-color-subtext0);
   --deck-mark: var(--catppuccin-color-overlay1);
 
   --deck-primary: var(--catppuccin-color-lavender);
+  --deck-secondary: var(--catppuccin-color-peach);
 }

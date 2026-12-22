@@ -9,7 +9,7 @@
   import { Zoom } from "#lib";
 </script>
 
-<Zoom label="Site map" class="mx-auto mt-16">
+<Zoom label="Site map">
   <img src="/site-map.png" alt="Site map" />
 </Zoom>
 ```
