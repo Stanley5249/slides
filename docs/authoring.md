@@ -8,7 +8,7 @@ Leave the examples in `src/template/` unchanged. The app switches from the examp
 
 The app uses Animotion's `Presentation` to configure Reveal. The `Slides` component loads the slide files in numerical order.
 
-To place slides below one another, put several `Slide` elements in one file. Put a demo below its introduction or an appendix below the closing slide. The presenter can press Down to show those slides or Right to skip them.
+To place slides below one another, put several `Slide` elements in one file. Use this only for an optional demo below its introduction. The presenter can press Down to show the demo or Right to skip it. Give appendix slides their own files after the closing slide.
 
 Keep files for one talk on its deck branch. When a second deck needs the same component, move it to the template. See [Adding a component](components/README.md#adding-a-component).
 
@@ -16,23 +16,37 @@ Keep files for one talk on its deck branch. When a second deck needs the same co
 
 Reveal scales the entire slide to fit the browser window. Making the window larger also makes the text larger, so it does not give you room for more words.
 
-Place the heading above one content area. Keep related paragraphs in the same `column`. Otherwise, the slide grid may push the last paragraph to the bottom.
+Each slide in `src/template/slides/` shows one layout. Copy the closest one and replace its content.
 
-| What you want to show                                          | Layout class                |
-| -------------------------------------------------------------- | --------------------------- |
-| A wide figure on the left and a short explanation on the right | `cols`                      |
-| Two columns of equal width                                     | `cols even`                 |
-| A short explanation on the left and a wide figure on the right | `cols narrow-first`         |
-| A sequence in a numbered list                                  | `steps` on the `ol` element |
-| Labels beside their values                                     | `pairs`                     |
+| What you want to show            | Example                                                       |
+| -------------------------------- | ------------------------------------------------------------- |
+| The start of a section           | [Divider](../src/template/slides/200/slide.svelte)            |
+| Short facts                      | [List](../src/template/slides/400/slide.svelte)               |
+| Facts, one at a time             | [List steps](../src/template/slides/500/slide.svelte)         |
+| Two things side by side          | [Comparison](../src/template/slides/600/slide.svelte)         |
+| Exact values                     | [Table](../src/template/slides/900/slide.svelte)              |
+| How far apart values are         | [Bar chart](../src/template/slides/1000/slide.svelte)         |
+| Values in groups, or an estimate | [Grouped bar chart](../src/template/slides/1100/slide.svelte) |
+| A formula                        | [Math](../src/template/slides/1200/slide.svelte)              |
+| How parts connect                | [Diagram](../src/template/slides/1400/slide.svelte)           |
+| When each step runs              | [Timeline](../src/template/slides/1500/slide.svelte)          |
+| What people see on a screen      | [Screenshot](../src/template/slides/1800/slide.svelte)        |
+| Source code, all at once         | [Code](../src/template/slides/2100/slide.svelte)              |
+| Source code that scrolls         | [Long code](../src/template/slides/2200/slide.svelte)         |
+| Source code, one step at a time  | [Code steps](../src/template/slides/2300/slide.svelte)        |
+| A change in order                | [Reordering](../src/template/slides/2400/slide.svelte)        |
+| The end of the talk              | [Closing slide](../src/template/slides/2500/slide.svelte)     |
+| The start of the appendix        | [Appendix](../src/template/slides/2600/slide.svelte)          |
 
-To start a section, follow the [divider example](../src/template/slides/300/slide.svelte). It exports `props` from a module script and puts the section number in a paragraph with the `numeral` class. Use `statement` for a sentence, `metric` for a number and its meaning, or `bleed` for an image that fills the slide. Use the default layout for the title slide.
+Put the content in one `column` below the heading. Without it, the slide grid may push the last block to the bottom.
+
+If no example fits, write a layout in the deck. Use the spacing, type, and color variables in `src/styles/` so the slide still matches the others. Stylelint reports lengths that skip the spacing and type scales.
 
 ## Figures and plots
 
-Check the [shared components](components/README.md) first. Use [BarChart](components/bar-chart.md) to compare values on a single horizontal scale. For other charts, try an established plotting library before writing your own HTML or Svelte code. If the data stays the same during the talk, you can export the chart as an image.
+Follow the [figure guidance](design.md#figures) to choose between Mermaid and SVG. If several slides use the same drawing, reuse one SVG component and pass the current step as a prop. Keep the surrounding text and controls outside the SVG.
 
-Use [Mermaid](components/mermaid.md) when the exact position of each box does not matter. Use SVG when position matters, as in a floor plan. If several slides use the same drawing, reuse one SVG component and pass the current step as a prop. Keep the surrounding text and controls outside the SVG.
+Use [BarChart](components/bar-chart.md) to compare values on a single horizontal scale. For other charts, try an established plotting library before writing your own HTML or Svelte code. If the data stays the same during the talk, you can export the chart as an image.
 
 ## Theme and CSS
 

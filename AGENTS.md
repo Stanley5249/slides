@@ -2,7 +2,7 @@
 
 ## Documents
 
-- For slide content, layout, or visual changes, read [Design](docs/design.md).
+- For slide content, layout, or visual changes, read [Design](docs/design.md). Start a new slide from the closest example in `src/template/slides/`.
 - For code, styles, or slide navigation, also read [Authoring](docs/authoring.md).
 - When using or changing a shared component, read its page in the [component reference](docs/components/README.md).
 
@@ -43,5 +43,5 @@ After changes or during review:
 
 - Check the change against these instructions and the documents relevant to the task.
 - Run `just check` for code or style changes. For documentation-only changes, run `bun run oxfmt --check` with the changed file paths.
-- After a visual change, run `bun run scripts/screenshot.ts` with the slide numbers you changed. Read the overflow report and inspect the screenshots. See [additional checks](docs/authoring.md#checks) for neighboring slides and embedded sites.
+- After a visual change, run `bun run scripts/screenshot.ts` with the slide numbers you changed. Read the overflow report and inspect the screenshots. Fix layout warnings, or tell the presenter why a slide needs the exception. See [additional checks](docs/authoring.md#checks) for neighboring slides and embedded sites.
 - Apply the `unslop` skill to documentation and deck text when it is available.
