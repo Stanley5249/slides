@@ -19,7 +19,7 @@ just dev
 
 See the [`justfile`](justfile) for more commands.
 
-The app shows the examples in `src/template/slides/` until it finds `src/slides/deck.ts`. To create a presentation, export `title` and `lang` from that file and add numbered `src/slides/<number>/slide.svelte` files. Keep the examples intact. Run `just ci` before sharing a deck.
+The app shows the examples in `src/template/slides/`, also published as a [demo](https://stanley5249.github.io/slides/), until it finds `src/slides/deck.ts`. To create a presentation, export `title` and `lang` from that file and add numbered `src/slides/<number>/slide.svelte` files. Keep the examples intact. Run `just ci` before sharing a deck.
 
 ## Deck branches
 
@@ -35,7 +35,7 @@ The screenshot and PDF scripts build the deck and start a local server. They ope
 bun run playwright install chromium-headless-shell
 ```
 
-The screenshot script captures each slide at 1280x720 after the last step. Use the numbers shown on the slides, such as `3` or `3.2`. Leave out the numbers to capture all slides. If content extends beyond a slide, the script lists the slide number and exits with code 1.
+The screenshot script captures each slide at 1280x720 after the last step. Use the numbers shown on the slides, such as `3` or `3.2`. Leave out the numbers to capture all slides. If content extends beyond a slide, the script lists the slide number and exits with code 1. It also warns when a title wraps, a diagram's labels are too small, or content reaches the slide number or leaves the title's left edge. Warnings do not change the exit code.
 
 ```sh
 bun run scripts/screenshot.ts [slide ...] [--out <dir>]

@@ -9,7 +9,8 @@
 // A slide is named as the counter shows it: `3` is the third slide, or every
 // slide in the third stack, and `3.2` is the second slide in that stack. With
 // no slides named, it captures them all. It exits with 1 when a slide
-// overflows.
+// overflows. It only warns when a slide leaves the shared layout, because some
+// slides have a reason to.
 
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -29,6 +30,7 @@ await mkdir(values.out, { recursive: true });
 
 const deck = await openDeck();
 const overflowing: string[] = [];
+let warnings = 0;
 try {
   const { page, origin } = deck;
   await page.goto(origin, { waitUntil: "load" });
@@ -135,6 +137,51 @@ try {
       });
     });
 
+    const issues = await page.evaluate(() => {
+      const slide = document.querySelector(".reveal .slides section.present:not(.stack, .divider)");
+      const title = slide?.querySelector<HTMLElement>(":scope > h2");
+      if (!slide || !title) return [];
+      const found: string[] = [];
+      const lineHeight = Number.parseFloat(getComputedStyle(title).lineHeight);
+      if (title.offsetHeight > lineHeight * 1.5) found.push("The title takes more than one line.");
+
+      const column = slide.querySelector(":scope > .column");
+      const blocks = [...(column ?? slide).children].filter(
+        (element) =>
+          element !== title &&
+          !element.matches(".notes, .fragment:empty") &&
+          element.getBoundingClientRect().height > 0,
+      );
+      // The size a diagram's label has on the stage, after the drawing is scaled
+      // to fit. Below this a label is hard to read from the back.
+      const smallest = 18;
+      const scale = title.getBoundingClientRect().height / title.offsetHeight;
+      const small = [...slide.querySelectorAll<SVGTextElement>("svg text")].find((label) => {
+        const size = Number.parseFloat(getComputedStyle(label).fontSize);
+        const drawn = (size * (label.getScreenCTM()?.a ?? 1)) / scale;
+        return label.textContent.trim() !== "" && drawn < smallest;
+      });
+      if (small) {
+        found.push(`The label "${small.textContent.trim()}" is smaller than ${smallest}px.`);
+      }
+
+      const counter = document.querySelector(".reveal .slide-number");
+      const floor = counter?.getBoundingClientRect().top ?? Infinity;
+      if (blocks.some((block) => block.getBoundingClientRect().bottom > floor)) {
+        found.push("The content reaches the slide number.");
+      }
+
+      const edge = title.getBoundingClientRect().left;
+      for (const block of blocks) {
+        if (Math.abs(block.getBoundingClientRect().left - edge) > 1) {
+          found.push(`<${block.localName}> does not start at the title's left edge.`);
+        }
+      }
+      return found;
+    });
+    warnings += issues.length;
+    for (const warning of issues) console.log(`${name}: warning: ${warning}`);
+
     const file = join(values.out, `${name}.png`);
     await page.screenshot({ path: file });
 
@@ -145,6 +192,7 @@ try {
     }
   }
   console.log(`Wrote screenshots to ${values.out}.`);
+  if (warnings > 0) console.log(`${warnings} layout warnings. See docs/authoring.md#layout.`);
 } finally {
   await deck.close();
 }
