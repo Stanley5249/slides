@@ -1,12 +1,24 @@
-<script lang="ts" module>
-  import { defineProps } from "@animotion/core";
+<script lang="ts">
+  import { Mermaid } from "#lib";
 
-  export const props = defineProps({ class: "divider" });
+  const path = `flowchart LR
+		Browser --> Balancer[Load balancer]
+		Balancer --> API[Search API]
+		API --> Cache[(Cache)]
+		API --> Queue[Query queue]
+		Queue --> East[(Database east)]
+		Queue --> West[(Database west)]
+		East --> Rank[Ranking]
+		West --> Rank
+		Rank --> Page[Results page]`;
 </script>
 
-<p class="numeral">3</p>
+<h2>Wide diagram</h2>
 
 <div class="column">
-  <h2>Evidence</h2>
-  <p>Diagrams, screenshots, and pictures show what the words claim.</p>
+  <p>Select a diagram or a screenshot to zoom in and drag it around.</p>
+
+  <figure>
+    <Mermaid code={path} label="Open the wide diagram" />
+  </figure>
 </div>

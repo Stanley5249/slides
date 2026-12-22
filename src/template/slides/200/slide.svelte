@@ -1,14 +1,9 @@
-<h2>Show the audience where the talk is going</h2>
+<script lang="ts" module>
+  import { defineProps } from "@animotion/core";
 
-<ol>
-  <li>
-    <strong>Words</strong>: emphasis, statements, quotes, lists, steps,
-    comparisons, tables, numbers, and math.
-  </li>
-  <li>
-    <strong>Code and motion</strong>: source, walkthroughs, and reordering.
-  </li>
-  <li>
-    <strong>Evidence</strong>: diagrams, screenshots, and pictures.
-  </li>
-</ol>
+  export const props = defineProps({ class: "divider" });
+</script>
+
+<p class="numeral">1</p>
+
+<h2>Text</h2>

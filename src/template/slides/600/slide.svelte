@@ -1,33 +1,23 @@
-<script lang="ts">
-  import { Slide } from "@animotion/core";
-</script>
+<h2>Comparison</h2>
 
-<Slide>
-  <h2>Reveal a list one point at a time</h2>
+<div class="column">
+  <p>Two columns compare two things, with the same kind of content in each.</p>
 
-  <div class="column">
-    <ul>
-      <li class="fragment">
-        Each point waits for the presenter’s next keypress.
-      </li>
-      <li class="fragment">
-        The audience reads the current point, not the ones after it.
-      </li>
-      <li class="fragment">
-        Add <code>class="fragment"</code> to any element to hold it back.
-      </li>
-    </ul>
+  <div class="cols">
+    <div class="column">
+      <h3>First search</h3>
+      <ol>
+        <li>Read the products</li>
+        <li>Rank them</li>
+        <li>Save the results</li>
+      </ol>
+    </div>
 
-    <p class="fragment">Press the down arrow for a list that dims.</p>
+    <div class="column">
+      <h3>Repeated search</h3>
+      <ol>
+        <li>Return the saved results</li>
+      </ol>
+    </div>
   </div>
-</Slide>
-
-<Slide>
-  <h2>Dim the points already made</h2>
-
-  <ul class="dim">
-    <li class="fragment">Add <code>dim</code> to the list.</li>
-    <li class="fragment">Each point fades once the next one arrives.</li>
-    <li class="fragment">The current point keeps its full ink.</li>
-  </ul>
-</Slide>
+</div>

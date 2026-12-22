@@ -1,18 +1,46 @@
 <script lang="ts">
-  import { Tex } from "#lib";
+  import { BarChart, type BarEntry } from "#lib";
+
+  const rows: BarEntry[] = [
+    { section: "First search" },
+    {
+      label: "Before",
+      segments: [{ value: 2400, tone: "before" }],
+      text: "2,400 ms",
+    },
+    {
+      label: "After",
+      segments: [{ value: 1200, tone: "after" }],
+      text: "1,200 ms",
+      strong: true,
+    },
+    { section: "Repeated search" },
+    {
+      label: "Before",
+      segments: [{ value: 1200, tone: "before" }],
+      text: "1,200 ms",
+    },
+    {
+      label: "After",
+      segments: [
+        { value: 210, tone: "after" },
+        { value: 990, tone: "limit" },
+      ],
+      text: "210 ms",
+      strong: true,
+    },
+    {
+      label: "Next",
+      segments: [{ value: 90, tone: "estimate" }],
+      text: "90 ms",
+    },
+  ];
 </script>
 
-<h2>Set math the way a paper would</h2>
+<h2>Grouped bar chart</h2>
 
 <div class="column">
-  <Tex
-    display
-    tex={String.raw`s = \min\left(\frac{W}{1280},\ \frac{H}{720}\right)`}
-  />
+  <p>A dashed outline is the time saved, and stripes are an estimate.</p>
 
-  <p>
-    Reveal scales the stage by <Tex tex="s" />, where <Tex tex="W" /> and
-    <Tex tex="H" /> are the width and height left in the window after its margin.
-    The smaller ratio wins, so the whole slide always fits.
-  </p>
+  <BarChart {rows} max={1600} valueColumn />
 </div>

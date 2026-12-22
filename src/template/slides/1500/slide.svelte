@@ -1,64 +1,23 @@
 <script lang="ts">
-  import { flip } from "svelte/animate";
-  import { prefersReducedMotion } from "svelte/motion";
-  import { Action } from "@animotion/core";
-  import { restart } from "#lib/restart.ts";
+  import { Mermaid } from "#lib";
 
-  // Each step is the whole order it shows, so any step can be shown from any
-  // other, in either direction.
-  const steps = [
-    [1, 2, 3, 4],
-    [4, 3, 2, 1],
-    [2, 1, 4, 3],
-    [1, 2, 3, 4],
-  ];
-
-  let items = $state(steps[0]);
-
-  // FLIP measures each tile where it is drawn right now, so a step taken
-  // mid-move turns the tiles in flight rather than snapping them to the end.
-  const duration = $derived(prefersReducedMotion.current ? 0 : 600);
-
-  function show(step: number) {
-    items = steps[step];
-  }
+  const day = `gantt
+		dateFormat HH:mm
+		axisFormat %H:%M
+		section Prices
+		Import prices :done, 00:00, 2h
+		Clear cache :done, 02:00, 1h
+		section Search
+		Build index :03:00, 4h
+		Fill cache :done, 07:00, 2h`;
 </script>
 
-<h2>Move items to their new order</h2>
+<h2>Timeline</h2>
 
-<div class="column" {@attach restart(() => show(0))}>
-  <div class="strip">
-    {#each items as item (item)}
-      <span class="tile" animate:flip={{ duration }}>{item}</span>
-    {/each}
-  </div>
+<div class="column">
+  <p>Mermaid also draws a timeline, and color marks the main step.</p>
 
-  <p>
-    Each item slides from its old place to its new one, so the audience sees
-    what moved instead of hunting for the difference.
-  </p>
+  <figure>
+    <Mermaid code={day} label="Open the timeline" />
+  </figure>
 </div>
-
-<Action
-  undo={() => show(0)}
-  actions={[() => show(1), () => show(2), () => show(3)]}
-/>
-
-<style>
-  .strip {
-    display: flex;
-    gap: var(--deck-gap);
-  }
-
-  /* A numeral and nothing else: the movement is the subject, so the shape
-     around it stays quiet. Two ems of slot, monospace figures inside it, so a
-     reorder moves the glyphs and not the strip. The figures start the slot,
-     so the first one keeps the content edge. */
-  .tile {
-    display: grid;
-    place-content: center start;
-    min-width: 2em;
-    font-size: var(--deck-text-title);
-    font-family: var(--r-code-font), ui-monospace, monospace;
-  }
-</style>

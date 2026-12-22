@@ -1,12 +1,28 @@
-<h2>Lay out a process in the order it happens</h2>
+<script lang="ts">
+  import BookOpen from "lucide-svelte/icons/book-open";
+  import { GitHubMark, HuggingFaceMark, Link } from "#lib";
+</script>
+
+<h2>Links</h2>
 
 <div class="column">
-  <ol class="steps">
-    <li>Write the slide under <code>src/slides</code>.</li>
-    <li>Run <code>just ci</code> to check the deck.</li>
-    <li>Rehearse at projection size.</li>
-    <li>Present.</li>
-  </ol>
-
-  <p>Use steps only when the order matters. Otherwise a list is enough.</p>
+  <p>An icon marks each link, and the label says where it goes.</p>
+  <p>
+    <Link
+      href="https://github.com/Stanley5249/slides/blob/main/docs/design.md"
+      icon={BookOpen}
+    >
+      Design guide
+    </Link>
+  </p>
+  <p>
+    <Link href="https://github.com/Stanley5249/slides" icon={GitHubMark}>
+      Stanley5249/slides
+    </Link>
+  </p>
+  <p>
+    <Link href="https://huggingface.co/datasets" icon={HuggingFaceMark}>
+      Hugging Face datasets
+    </Link>
+  </p>
 </div>

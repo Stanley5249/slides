@@ -1,20 +1,9 @@
-<h2>Put two options side by side</h2>
+<script lang="ts" module>
+  import { defineProps } from "@animotion/core";
 
-<div class="cols even">
-  <div class="column">
-    <h3>Paragraph</h3>
-    <p>
-      Dense prose asks the audience to <em>read</em> while the speaker
-      <em>talks</em>, and <strong>nobody can do both</strong> at once.
-    </p>
-  </div>
+  export const props = defineProps({ class: "divider" });
+</script>
 
-  <div class="column">
-    <h3>List</h3>
-    <ul>
-      <li>Short lines</li>
-      <li>One idea each</li>
-      <li>Read at a glance</li>
-    </ul>
-  </div>
-</div>
+<p class="numeral">2</p>
+
+<h2>Data</h2>

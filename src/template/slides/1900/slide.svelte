@@ -1,18 +1,17 @@
-<script lang="ts" module>
+<script lang="ts">
   import { asset } from "$app/paths";
-  import { defineProps } from "@animotion/core";
+  import { Shot } from "#lib";
 
-  export const props = defineProps({
-    class: "bleed",
-    image: asset("earthrise.jpg"),
-  });
+  // The file is absent on purpose to show the missing state, and `asset` only
+  // accepts files that exist under static/.
+  // @ts-expect-error -- deliberately missing asset
+  const missing = asset("not-written-yet.png");
 </script>
 
-<div class="scrim">
-  <h2>Let a picture fill the stage</h2>
-  <p>
-    Pass <code>image</code> to the slide and set the words on a scrim, so they stay
-    readable over any picture. This one is Earthrise, taken from Apollo 8 in 1968
-    and in the public domain.
-  </p>
+<h2>Missing screenshot</h2>
+
+<div class="column">
+  <p>A box holds the place of a file that does not exist yet.</p>
+
+  <Shot src={missing} alt="Results page" height="22rem" />
 </div>

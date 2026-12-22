@@ -1,12 +1,35 @@
-<script lang="ts" module>
-  import { defineProps } from "@animotion/core";
+<script lang="ts">
+  import { BarChart, type BarEntry } from "#lib";
 
-  export const props = defineProps({ class: "metric" });
+  const rows: BarEntry[] = [
+    {
+      label: "No change",
+      segments: [{ value: 1200, tone: "before" }],
+      text: "1,200 ms",
+    },
+    {
+      label: "Faster server",
+      segments: [{ value: 780, tone: "before" }],
+      text: "780 ms",
+    },
+    {
+      label: "Database index",
+      segments: [{ value: 620, tone: "before" }],
+      text: "620 ms",
+    },
+    {
+      label: "Cache",
+      segments: [{ value: 210, tone: "after" }],
+      text: "210 ms",
+      strong: true,
+    },
+  ];
 </script>
 
-<p>1280 × 720</p>
+<h2>Bar chart</h2>
 
-<p>
-  Give a number its own slide when the talk depends on it. This one is the stage
-  size every slide is designed at, before Reveal scales it to the screen.
-</p>
+<div class="column">
+  <p>Bars show how far apart the values are, and color marks the main one.</p>
+
+  <BarChart {rows} max={1200} />
+</div>
