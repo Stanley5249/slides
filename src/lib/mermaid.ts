@@ -11,8 +11,8 @@ export async function renderMermaid(source: string, idPrefix: string) {
   return renderAsync(source, {
     idPrefix,
     fontFamily: `${token("--r-main-font")}, sans-serif`,
-    // The preview is drawn at its natural size, so Pele's own 16px would put
-    // labels below the smallest step of the deck's type scale.
-    fontSize: Number.parseFloat(token("--deck-text-content")),
+    // Pele's own 16px would put labels below the smallest step of the deck's
+    // type scale.
+    fontSize: Number.parseFloat(token("--deck-text-diagram")),
   });
 }

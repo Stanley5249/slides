@@ -22,6 +22,14 @@ The source is an ordinary `const`: nothing in the deck edits a diagram at runtim
 
 The `Props` type in the component carries the signature. `class` lands on the outer box, which is the zoom preview when the diagram renders and the error panel when it does not.
 
+## Timelines
+
+A `gantt` source draws a timeline. Its bars use the primary color. Mark the steps around the main one with `done`, such as `Clear cache :done, 02:00, 1h`, to draw them as outlines.
+
+## Size
+
+The preview grows to fill the space under one sentence, up to 1.5 times its natural size. It shrinks when the diagram is wider than the slide. The screenshot script warns when labels get too small. Split the diagram, or draw it from top to bottom with `flowchart TB`.
+
 ## Notes
 
 Diagrams are drawn by [Pele](https://pele.run), loaded only in the browser after the deck's fonts, because it measures labels to size nodes. Pele escapes label text, and its colors come from the deck's role tokens through CSS properties.

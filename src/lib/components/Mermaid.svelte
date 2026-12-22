@@ -16,7 +16,7 @@
 
   type RenderState =
     | { kind: "rendering" }
-    | { kind: "ready"; svg: string; width: string }
+    | { kind: "ready"; svg: string; width: number; height: number }
     | { kind: "failed"; message: string };
 
   let {
@@ -46,12 +46,12 @@
 
     void (async () => {
       try {
-        const { svg, width } = await renderMermaid(
+        const { svg, width, height } = await renderMermaid(
           code,
           `mermaid-${instanceId}`,
         );
         if (render.cancelled) return;
-        renderState = { kind: "ready", svg, width: `${width}px` };
+        renderState = { kind: "ready", svg, width, height };
       } catch (error) {
         if (render.cancelled) return;
         renderState = {
@@ -100,12 +100,13 @@
 </script>
 
 {#if renderState.kind === "ready"}
-  {@const { svg, width } = renderState}
+  {@const { svg, width, height } = renderState}
+  {@const size = `--width: ${width}px; --ratio: ${width / height}`}
   {#snippet plate(source: string, capped: boolean)}
     <!-- The markup is an SVG Pele rendered with its text escaped, from a
          diagram source the deck itself holds. -->
     <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-    <span class="diagram" class:capped style:width>{@html source}</span>
+    <span class="diagram" class:capped style={size}>{@html source}</span>
   {/snippet}
   <Zoom {label} class={className}>
     {@render plate(svg, true)}
@@ -160,14 +161,15 @@
 <style>
   .diagram {
     display: block;
-    margin: auto;
+    width: var(--width);
     line-height: 0;
   }
 
-  /* The preview fits its box; the zoomed copy lays out at the natural size the camera scales. */
+  /* The preview grows into the room a slide leaves under one sentence, so people can read a small
+     diagram from the back. It stops at 1.5 times, where labels are still smaller than the title.
+     The zoomed copy lays out at the natural size the camera scales. */
   .capped {
-    max-width: 100%;
-    max-height: 24rem;
+    width: min(100%, var(--width) * 1.5, 24rem * var(--ratio));
   }
 
   /* Pele reads its colors from these properties at paint time, so a diagram
@@ -198,8 +200,6 @@
     display: block;
     width: 100%;
     height: auto;
-    /* Inherited, so the cap reaches the SVG in a preview and is none in the Zoom plate. */
-    max-height: inherit;
   }
 
   /* A diagram that is not drawn holds its place in the slot from layouts.css,
