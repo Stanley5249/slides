@@ -23,15 +23,6 @@
 - Push deck branches only to a private remote. Check the remote's visibility before pushing. If there is no private remote, keep the branch local.
 - After rebasing a pushed deck, get approval and push with `--force-with-lease`.
 
-## Dependencies
-
-- Use Animotion and Reveal.js for navigation, presenter controls, animation, and the slide runtime.
-- Use Svelte 5 components and runes for reactive and interactive content.
-- Use Tailwind and Catppuccin tokens for styling.
-- Use `@sveltejs/adapter-bun` for the standalone Bun server.
-- Use Bits UI for accessible interactive primitives.
-- Use `lucide-svelte` for icons.
-
 ## Convention
 
 - Write documentation, comments, and UI copy in American English.
@@ -39,9 +30,5 @@
 
 ## Review
 
-After changes or during review:
-
-- Check the change against these instructions and the documents relevant to the task.
 - Run `just check` for code or style changes. For documentation-only changes, run `bun run oxfmt --check` with the changed file paths.
 - After a visual change, run `bun run scripts/screenshot.ts` with the slide numbers you changed. Read the overflow report and inspect the screenshots. Fix layout warnings, or tell the presenter why a slide needs the exception. See [additional checks](docs/authoring.md#checks) for neighboring slides and embedded sites.
-- Apply the `unslop` skill to documentation and deck text when it is available.
