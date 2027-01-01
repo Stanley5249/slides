@@ -36,7 +36,7 @@ The `Props` type in the component and the types in `src/lib/line-chart.ts` carry
 
 - The ticks set the scale. The chart does not choose round numbers or extend an axis to fit a point.
 - For groups such as "Under 1%" and "1 to 2%", number the points from 0 and put the names in `xTicks`.
-- The name of a line sits at its end. If two lines end close together, set `legend`. The names then go to the top right corner of the last panel, so check that no line passes there.
+- The name of a line sits at its end. If two lines end close together, set `legend`. The names then go to the top right corner of the last panel, so check that no line passes there. To make room, add a higher tick to `yTicks`.
 - Every line except `main` is gray, so three or four lines are the most that people can tell apart.
 
 ## Accessibility

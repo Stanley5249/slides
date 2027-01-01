@@ -8,6 +8,8 @@ Leave the examples in `src/template/` unchanged. The app switches from the examp
 
 The app uses Animotion's `Presentation` to configure Reveal. The `Slides` component loads the slide files in numerical order.
 
+Put speaker notes in the `Notes` component from `@animotion/core`, as on the [title slide](../src/template/slides/100/slide.svelte). They appear only in the speaker view.
+
 To place slides below one another, put several `Slide` elements in one file. Use this only for an optional demo below its introduction. The presenter can press Down to show the demo or Right to skip it. Give appendix slides their own files after the closing slide.
 
 Keep files for one talk on its deck branch. When a second deck needs the same component, move it to the template. See [Adding a component](components/README.md#adding-a-component).
@@ -23,10 +25,12 @@ Each slide in `src/template/slides/` shows one layout. Copy the closest one and 
 | The start of a section           | [Divider](../src/template/slides/200/slide.svelte)            |
 | Short facts                      | [List](../src/template/slides/400/slide.svelte)               |
 | Facts, one at a time             | [List steps](../src/template/slides/500/slide.svelte)         |
+| Names and what each one means    | [Definitions](../src/template/slides/550/slide.svelte)        |
 | Two things side by side          | [Comparison](../src/template/slides/600/slide.svelte)         |
 | Exact values                     | [Table](../src/template/slides/900/slide.svelte)              |
 | How far apart values are         | [Bar chart](../src/template/slides/1000/slide.svelte)         |
 | Values in groups, or an estimate | [Grouped bar chart](../src/template/slides/1100/slide.svelte) |
+| How a value changes              | [Line chart](../src/template/slides/1150/slide.svelte)        |
 | A formula                        | [Math](../src/template/slides/1200/slide.svelte)              |
 | How parts connect                | [Diagram](../src/template/slides/1400/slide.svelte)           |
 | When each step runs              | [Timeline](../src/template/slides/1500/slide.svelte)          |
@@ -46,7 +50,7 @@ If no example fits, write a layout in the deck. Use the spacing, type, and color
 
 Follow the [figure guidance](design.md#figures) to choose between Mermaid and SVG. If several slides use the same drawing, reuse one SVG component and pass the current step as a prop. Keep the surrounding text and controls outside the SVG.
 
-Use [BarChart](components/bar-chart.md) to compare values on a single horizontal scale. For other charts, try an established plotting library before writing your own HTML or Svelte code. If the data stays the same during the talk, you can export the chart as an image.
+Use [BarChart](components/bar-chart.md) to compare values on a single horizontal scale, and [LineChart](components/line-chart.md) to show how a value changes. For other charts, try an established plotting library before writing your own HTML or Svelte code. If the data stays the same during the talk, you can export the chart as an image.
 
 ## Theme and CSS
 
