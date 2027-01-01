@@ -88,17 +88,17 @@ Follow the [review instructions](../AGENTS.md#review). Inspect the [screenshots]
 
 ### Review the argument
 
-Run `bun run scripts/screenshot.ts --steps --out <dir>` in a fresh output directory. Record the deck commit, command, audience, and reviewer model with the findings. Keep the files if the deck has uncommitted changes.
+**As you finish each section**, find the slides that support its takeaway in the [outline](design.md#outline). Where might the audience lack context? Verify claims against sources and try the steps you teach. Recalculate derived numbers, check units and baselines, and identify the evidence for each causal claim. Flag conditions the audience needs but cannot see.
 
-**Read as the audience.** Give a fresh reader only the audience description, screenshots, and `text.md`. Ask them to state the talk's question and answer, then give one line per section explaining how it leads to the next. Where did they have to guess? Compare their account with the [outline](design.md#outline). Check that the ending answers the opening question.
+**For a new deck or a change in direction**, run `bun run scripts/screenshot.ts --steps --out <dir>` in a new directory. Give a first-time reader only the audience description, screenshots, and `text.md`. Ask them to describe the purpose, summarize each section in one line, and point out where they had to guess. For each promise in the opening, ask them to point to the slide and evidence that fulfill it or flag what is missing. Compare their account with the outline.
 
-**Check the evidence.** Use the notes and original sources. Can you reproduce the numbers and explain the baseline? Do the comparisons use the same conditions? What supports each claim about cause or scope? Flag any assumption the audience needs but cannot see.
+**After a local edit**, recheck the changed slides, their transitions, and any conclusions that depend on them. Reuse unchanged results.
 
 ### Review the wording
 
-Check each screenshot first. What stands out? Which term or number is unclear? Can you see the difference being compared? What can you cut? Use `text.md` to check quotes. It includes SVG labels and full code listings but skips speaker notes and text inside images.
+Look at the screenshots first. What stands out? Which term or number is unclear? Can you see the difference being compared? What can you cut? Use `text.md` to check quotes. It includes full code listings but skips notes and text inside images.
 
-Report gaps in the argument first. For each finding, give the relevant filenames, exact words, unanswered question, and smallest fix. After edits, capture to a new directory. Compare the text and screenshots, recheck transitions around changed slides, and mark findings as fixed or still open.
+Report gaps in the argument first. Quote the slide, identify the missing step or conflicting evidence, and suggest the smallest fix. For a full review, include the revision, command, audience, reviewer model, and any slides skipped. After edits, compare the affected screenshots and text and mark each finding fixed or open.
 
 ### Slides with several steps
 

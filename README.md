@@ -21,7 +21,7 @@ See the [`justfile`](justfile) for more commands.
 
 The app shows the examples in `src/template/slides/`, also published as a [demo](https://stanley5249.github.io/slides/), until it finds `src/slides/deck.ts`.
 
-On a [deck branch](#deck-branches), start with a [short outline](docs/design.md#outline) in `src/slides/outline.md`. Export `title` and `lang` from `src/slides/deck.ts` and add `src/slides/<number>/slide.svelte` files. The numbers set the order, so count in hundreds to leave room for new slides. Keep the examples intact. Run `just ci` before sharing a deck.
+On a [deck branch](#deck-branches), export `title` and `lang` from `src/slides/deck.ts` and add `src/slides/<number>/slide.svelte` files. The numbers set the order, so count in hundreds to leave room for new slides. Keep the examples intact. Run `just ci` before sharing a deck.
 
 ## Deck branches
 
