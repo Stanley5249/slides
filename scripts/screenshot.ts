@@ -172,6 +172,9 @@ try {
       if (blocks.some((block) => block.getBoundingClientRect().bottom > floor)) {
         found.push("The content reaches the slide number.");
       }
+      // The `caption` class is left out, because stepped code explains each step there.
+      const caption = slide.querySelector("figcaption, caption")?.textContent.trim();
+      if (caption) found.push(`The caption "${caption.slice(0, 40)}" may belong in the notes.`);
 
       const edge = title.getBoundingClientRect().left;
       for (const block of blocks) {
