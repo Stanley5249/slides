@@ -4,13 +4,9 @@ Start with the [quickstart](../README.md#quickstart) to create a deck. See [Desi
 
 ## Deck structure
 
-Leave the examples in `src/template/` unchanged. The app switches from the examples to your slides when it finds `src/slides/deck.ts`. If you still see the examples, check the file name and location first.
-
-The app uses Animotion's `Presentation` to configure Reveal. The `Slides` component loads the slide files in numerical order.
-
 Put speaker notes in the `Notes` component from `@animotion/core`, as on the [title slide](../src/template/slides/100/slide.svelte). They appear only in the speaker view.
 
-To place slides below one another, put several `Slide` elements in one file. Use this only for an optional demo below its introduction. The presenter can press Down to show the demo or Right to skip it. Give appendix slides their own files after the closing slide.
+To place slides below one another, put several `Slide` elements in one file. Use this only for an optional demo below its introduction. Give appendix slides their own files.
 
 Keep files for one talk on its deck branch. When a second deck needs the same component, move it to the template. See [Adding a component](components/README.md#adding-a-component).
 
@@ -63,9 +59,9 @@ Use [BarChart](components/bar-chart.md) to compare values on a single horizontal
 
 ## Theme and CSS
 
-Choose the Catppuccin theme in `src/lib/theme.ts`. This keeps diagrams and code colors consistent with the slides. Keep the theme class on `<html>` because the palette variables on `:root` need that class. Use the color variables in `src/styles/theme.css` so you can change a color once for all components that use it.
+Choose the Catppuccin theme in `src/lib/theme.ts`. Diagrams and code follow it. Use the color variables in `src/styles/theme.css`.
 
-Use the shared layouts to position content on the slide. Some drawings need their own positions. For example, a data point's value determines its position on an axis. If stylelint flags that calculation, disable the rule for that line only. Explain why after `--` in the `stylelint-disable-next-line` comment.
+If a drawing needs a position that stylelint flags, disable the rule for that line only. Explain why after `--` in the `stylelint-disable-next-line` comment.
 
 Tailwind utilities are turned off. Use the shared classes, or write CSS in the deck. `just check` reports a class that has no CSS. It cannot see a class name that the code builds from parts. Use the shared `numeric` class to align numbers on the right.
 
@@ -75,13 +71,11 @@ Put shared CSS overrides in `src/styles/overrides.css`. Avoid class names such a
 
 Use the `caption` class for the line that explains each code change. Use `Action` to move forward or undo a step. Use `Transition` to animate a change in layout.
 
-By default, Reveal shows fragments in document order. Each `Action` counts as a fragment. If a caption above an action has the `fragment` class, the caption appears too early. To reveal the caption when the action runs, leave out `fragment` and use the action's state to set `style:visibility`.
+By default, Reveal shows fragments in document order. Each `Action` counts as a fragment. If a caption above an action has the `fragment` class, the caption appears too early. To reveal the caption when the action runs, leave out `fragment` and set `style:visibility` from a `$state` variable that the action updates.
 
-Opening a slide from a link or reloading it can run an action before the `Code` component finishes loading its highlighter. `Code` ignores calls to `update` during that time. The caption can then advance while the code still shows the first step. Pass the current step's source to the `code` prop so the first render shows the right code.
+`Code` ignores `update` until its highlighter loads, so a reload in the middle of the steps can show the wrong code. Pass the current step's source to the `code` prop.
 
 Use `CodeBlock` from `#lib` for code that needs a scrollbar.
-
-When a viewer handles an arrow key, stop the event from reaching Reveal. Otherwise, moving around the figure can also change slides. Let Escape close dialogs and keep the keyboard focus ring visible.
 
 See [Animotion](https://animotion.pages.dev/llms.txt) for slide behavior, [Svelte](https://svelte.dev/llms-small.txt) for components, and [SvelteKit](https://svelte.dev/docs/kit/llms.txt) for routing and server behavior.
 
@@ -91,13 +85,11 @@ Follow the [review instructions](../AGENTS.md#review). Inspect the [screenshots]
 
 ### Slides with several steps
 
-The screenshot shows only the last step. Open the slide from a direct link. Step forward and backward. Check that each caption matches the drawing or code. If you plan to share a PDF, check the exported page too. Printing skips Animotion actions.
+The screenshot shows only the last step. Open the slide from a direct link. Step forward and backward. Check that each caption matches the drawing or code.
 
 ### Blurry slides
 
-After adding a large inline SVG with HTML labels or changing `z-index`, check the slides before and after the one you edited. Reveal keeps nearby slides in the same 3D scene even when they are invisible. This can make the current slide look blurry in Chromium.
-
-Remove unnecessary `z-index` values first. If the SVG causes the blur, hide it with `visibility: hidden` under `section:not(.present)`.
+If a slide looks blurry in Chromium, check that slide and the ones before and after it for a `z-index` or a large inline SVG with HTML labels. Remove the `z-index`, or hide the SVG with `visibility: hidden` under `section:not(.present)`.
 
 ### Embedded sites
 

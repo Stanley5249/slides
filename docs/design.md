@@ -1,6 +1,6 @@
 # Design
 
-The template is a set of example layouts in one plain style. Start each slide from the closest example. A deck can add its own layouts, but it keeps the template's fonts, colors, type sizes, and spacing.
+The template is a set of example layouts in one plain style. A deck can add its own layouts, but it keeps the template's fonts, colors, type sizes, and spacing.
 
 Follow the presenter's instructions if they differ from the examples. See [Authoring](authoring.md) for how to build and test the slides.
 
@@ -48,16 +48,10 @@ Choose a readable theme in the source app before taking a screenshot. Keep its o
 
 ## Code
 
-Use code from the project. Mark skipped lines with `// ...`. Break long calls between arguments. Use scrolling only when the presenter plans to walk through a longer example.
-
-## Theme
-
-Choose one Catppuccin theme for the room and save it with the deck. Check faint labels, thin lines, and colored text on the projector. Try a darker theme if they are hard to see.
+Use code from the project. Mark skipped lines with `// ...`. Break long lines, because code does not wrap. Use scrolling only when the presenter plans to walk through a longer example.
 
 ## Motion and interaction
 
-Decide what each step should show before adding animation. For example, when a request moves between two services, keep both services in place and move the request. Leave room for content that appears later, so the rest of the slide stays in place. Check what people see when the presenter goes back a step.
+Decide what each step should show before adding animation. Leave room for content that appears later, so the rest of the slide stays in place.
 
 Put an optional demo below the slide that introduces it, and link to the site from that slide in case it fails to load.
-
-Make every mouse action available from the keyboard, and show which control has focus. Describe the main point of each image in its alternative text. Check that people can follow the steps with reduced motion turned on.
