@@ -16,13 +16,8 @@
       [
         "ArrowUp",
         "ArrowDown",
-        "ArrowLeft",
-        "ArrowRight",
         "Home",
         "End",
-        "PageUp",
-        "PageDown",
-        " ",
       ].includes(event.key)
     ) {
       event.stopPropagation();
@@ -30,7 +25,7 @@
   }
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (Scrollable code needs keyboard focus; arrows scroll here instead of navigating Reveal.) -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (Scrollable code needs keyboard focus; up and down scroll here instead of navigating Reveal.) -->
 <div
   class="code-block"
   role="region"
