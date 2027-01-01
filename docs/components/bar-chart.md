@@ -1,6 +1,6 @@
 # BarChart
 
-`BarChart` draws horizontal bars on a grid. Labels and values are text in the deck's type, and only the bar lengths come from the data, so a chart reads like the table it replaces.
+`BarChart` compares values as horizontal bars on one scale.
 
 ## Usage
 
@@ -33,14 +33,7 @@ Each value follows its bar. Set `valueColumn` when a row has a `limit` outline, 
 
 To split the rows into groups, add an entry such as `{ section: "Cold cache" }` above each group.
 
-## Properties
-
-The `Props` type in the component and the types in `src/lib/bar-chart.ts` carry the signature and what each tone means. What they do not say:
-
-- Give charts of one quantity the same `max`, so equal lengths mean equal values across slides. A `max` that is not a positive number throws.
-- A bar whose segments add up to more than `max` stops at the track's end with a `//` mark. Negative values count as zero, and a zero segment draws nothing.
-- Tones are drawn as: `after` solid primary, `before` solid neutral, `limit` a dashed outline, and `estimate` hatched neutral.
-
-## Accessibility
-
-The chart is a `figure`. The optional `caption` becomes its `figcaption`. Every label and value is text that a screen reader reads in row order. The bars and the cut mark carry no text of their own, so the `text` of each row must state its value.
+- `after` is the primary color, `before` is gray, `limit` is a dashed outline, and `estimate` has gray stripes.
+- Give charts of the same quantity the same `max`, so people can compare the bars across slides.
+- A bar longer than `max` stops at the end with a `//` mark. A negative value counts as zero.
+- Put the value and its unit in `text`, because a screen reader cannot read the bars.

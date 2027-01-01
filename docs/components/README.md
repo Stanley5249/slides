@@ -9,7 +9,7 @@ Reusable presentation components live in `src/lib/components` and are exported f
 - [Mermaid](mermaid.md): render a Mermaid diagram, zoomable, with the parse error shown in place.
 - [PlotFigure](plot-figure.md): draw lines, points, and distributions with Observable Plot.
 - [Shot](shot.md): put a screenshot on a slide, zoomable, with a labelled slot when the file is missing.
-- [Tex](tex.md): set TeX source as math, rendered at build time with the fonts bundled.
+- [Tex](tex.md): show a TeX formula.
 - [Zoom](zoom.md): show any content as a preview that opens in a modal pan-and-zoom viewer.
 
 ## Adding a component
@@ -18,5 +18,5 @@ For each component:
 
 1. Add the Svelte file under `src/lib/components`.
 2. Export it from `src/lib/index.ts`.
-3. Add a reference page here with its purpose, an example, its interactions and its accessibility behavior. Leave the signature to the component's own type and record only what that type cannot say.
+3. Add a page here with its purpose, an example, and what the types in the component do not say.
 4. Add it to the component list above.

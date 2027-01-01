@@ -1,6 +1,6 @@
 # Zoom
 
-`Zoom` shows any content as a preview and opens it in a modal pan-and-zoom viewer. It never inspects what it is given, so a diagram, an image, or a plain block all work the same way.
+`Zoom` shows content as a preview and opens a larger copy that people can pan and zoom.
 
 ## Usage
 
@@ -14,7 +14,7 @@
 </Zoom>
 ```
 
-Pass a `zoomed` snippet when the enlarged copy should differ from the preview:
+Pass a `zoomed` snippet when the larger copy should differ from the preview:
 
 ```svelte
 <Zoom label="Site map">
@@ -23,20 +23,15 @@ Pass a `zoomed` snippet when the enlarged copy should differ from the preview:
 </Zoom>
 ```
 
-## Properties
+`class` applies to the preview, not to the viewer.
 
-The `Props` type in the component carries the signature. Two things it does not say: `zoomed` falls back to `children`, and `class` lands on the preview box rather than on the dialog.
+## Controls
 
-## Interactions
-
-- Click the preview to open the viewer, fitted to the window.
-- Wheel or pinch to zoom around the pointer.
-- Drag anywhere to pan. Nothing inside the viewer takes a press of its own, so the grab cursor never promises a pan that will not happen.
-- Arrow keys move the content, `Ctrl` with up or down zooms, `+` and `-` zoom, `0` resets.
-- Escape, the backdrop, or the close button exits.
-
-The enlarged copy is mounted only while the dialog is open, and the plate lays content out at its natural size, so content that fits itself to the preview box must lift that cap in its zoomed copy.
+- Click the preview to open the viewer.
+- Scroll, pinch, or press `+` and `-` to zoom. Press `0` to reset.
+- Drag or press the arrow keys to move.
+- Press Escape, or click the close button or the background, to close the viewer.
 
 ## Inline SVG
 
-A trusted SVG rendered with `{@html}` can fit the preview and pass a natural-width copy as `zoomed`. Both copies sit in the page at once, so give the zoomed copy its own IDs and the references to them. A Mermaid SVG with HTML labels also picks up the deck's paragraph styles, so reset `p` inside its `foreignObject` elements.
+If you draw an SVG with `{@html}`, pass a copy at its natural width as `zoomed`. Both copies are on the page at once, so give the second copy its own IDs and update the references to them.

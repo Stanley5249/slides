@@ -10,7 +10,7 @@
     alt: string;
     /** Plain text, or a snippet when the caption carries a link. */
     caption?: string | Snippet;
-    /** Height of the picture itself. Omit it and the picture fills the width it is given. */
+    /** Height of the picture itself. Omit it and the picture keeps its natural size, up to the width it is given. */
     height?: string;
     class?: string;
   };
