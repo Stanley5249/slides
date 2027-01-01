@@ -128,6 +128,13 @@ html.reveal-print .reveal .slides section:not(.stack) {
   display: none;
 }
 
+/* Reveal fades each step in and does not read this preference itself. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section :is(.fragment, .focus-steps > *) {
+    transition: none;
+  }
+}
+
 /* Content hangs from the title at one fixed distance, so every slide shares a
    rhythm and a short slide ends early rather than floating in its leftover
    room. `start` rather than the grid's default stretch, which would pull a
