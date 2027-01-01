@@ -24,11 +24,11 @@ If a detail slows down the talk, ask the presenter whether to keep it, move it t
 
 In a figure, use the primary color for the main item and gray for what it is compared to. Keep flowcharts gray, and use labels and shapes to tell the parts apart.
 
-In text and tables, use `<strong>` only for the words or the value that answer the slide's question. The template draws them in orange. If all the values matter equally, highlight none of them. For a list of names with their meaning, use a [definition list](../src/template/slides/550/slide.svelte) instead of bold names.
+In text and tables, use `<strong>` only for the words or the value that answer the slide's question. The template draws them in orange. In a table, highlight one column at most: the name of the main row, or the values that answer the question. If all the values matter equally, highlight none of them.
 
 ## Tables and charts
 
-- Use a table when the audience needs exact values. Use a list for facts that have little in common.
+- Use a table when people compare exact values or short facts down each column. For names with their meanings or questions with their answers, use a [definition list](../src/template/slides/550/slide.svelte). Use a list for other facts, and do not put a list on the same slide as a table.
 - Give each column a unit where needed. Keep cells to short phrases, because sentences are hard to scan. Six rows fit below a one-line sentence.
 - Use a chart to show how much a value changed, or how it changes with time, load, or size. Put the exact numbers in the notes if people do not need them. Use the same scale across charts that people will compare. Label the baseline, units, and time period.
 - Name the condition of every result. When two results differ in more than one condition, say so on the slide. If numbers are estimates, say so in the sentence above them.

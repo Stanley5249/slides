@@ -176,6 +176,24 @@ try {
       const caption = slide.querySelector("figcaption, caption")?.textContent.trim();
       if (caption) found.push(`The caption "${caption.slice(0, 40)}" may belong in the notes.`);
 
+      const tables = [...slide.querySelectorAll("table")];
+      const lists = slide.querySelectorAll(":is(ul, ol, dl):not(table *, .notes *)");
+      if (tables.length > 0 && lists.length > 0) found.push("A table and a list share the slide.");
+      for (const table of tables) {
+        const cells = [...table.querySelectorAll<HTMLTableCellElement>("tbody :is(th, td)")];
+        // Two Han characters take about the room and the time of one word.
+        const long = cells
+          .map((cell) => cell.textContent.trim())
+          .find(
+            (text) => (text.match(/\p{Script=Han}{1,2}|[^\s\p{Script=Han}]+/gu) ?? []).length > 6,
+          );
+        if (long) found.push(`The cell "${long.slice(0, 40)}" is too long to scan.`);
+        const marked = cells.filter((cell) => cell.querySelector("strong"));
+        if (new Set(marked.map((cell) => cell.cellIndex)).size > 1) {
+          found.push("The table highlights more than one column.");
+        }
+      }
+
       const edge = title.getBoundingClientRect().left;
       for (const block of blocks) {
         if (Math.abs(block.getBoundingClientRect().left - edge) > 1) {
