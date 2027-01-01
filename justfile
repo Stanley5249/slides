@@ -7,18 +7,18 @@ set default-list
 
 # Run the development server
 [group("run")]
-dev *args:
-    bun run vite dev {{ args }}
+dev:
+    bun run vite dev
 
 # Build the presentation
 [group("run")]
-build *args:
-    bun run vite build {{ args }}
+build:
+    bun run vite build --logLevel warn
 
 # Serve the built presentation
 [group("run")]
-prod *args: build
-    bun run build/index.js {{ args }}
+prod: build
+    bun run build/index.js
 
 # Format every source file, this justfile included
 [group("develop")]
@@ -41,8 +41,8 @@ typecheck: _sync
 
 # Run the script tests
 [group("develop")]
-test *args:
-    bun test {{ args }}
+test:
+    bun test --only-failures
 
 # The fast local gate, format checks included
 [group("develop")]
