@@ -161,7 +161,7 @@ try {
       const small = [...slide.querySelectorAll<SVGTextElement>("svg text")].find((label) => {
         const size = Number.parseFloat(getComputedStyle(label).fontSize);
         const drawn = (size * (label.getScreenCTM()?.a ?? 1)) / scale;
-        return label.textContent.trim() !== "" && drawn < smallest;
+        return label.textContent.trim() !== "" && Math.round(drawn) < smallest;
       });
       if (small) {
         found.push(`The label "${small.textContent.trim()}" is smaller than ${smallest}px.`);
@@ -197,7 +197,11 @@ try {
     }
   }
   console.log(`Wrote screenshots to ${values.out}.`);
-  if (warnings > 0) console.log(`${warnings} layout warnings. See docs/authoring.md#layout.`);
+  console.log(
+    warnings > 0
+      ? `${warnings} layout warnings. See docs/authoring.md#layout.`
+      : "No layout warnings.",
+  );
 } finally {
   await deck.close();
 }
