@@ -86,23 +86,19 @@ See [Animotion](https://animotion.pages.dev/llms.txt) for slide behavior, [Svelt
 
 Follow the [review instructions](../AGENTS.md#review). Inspect the [screenshots](../README.md#check-and-export-the-rendered-deck) even if the overflow check passes. Labels can overlap, an SVG can cut off an axis, and a preview can be too small to read.
 
-### Review the wording
+### Review the argument
 
 Run `bun run scripts/screenshot.ts --steps --out <dir>` in a fresh output directory. Record the deck commit, command, audience, and reviewer model with the findings. Keep the files if the deck has uncommitted changes.
 
-Give each reviewer only the audience description, screenshots, and `text.md`. Ask them to look at each screenshot first, then use the matching filename in `text.md` to check quotes. The file includes SVG labels and full code listings, even lines you have to scroll to see. It skips speaker notes and text inside images.
+**Read as the audience.** Give a fresh reader only the audience description, screenshots, and `text.md`. Ask them to state the talk's question and answer, then give one line per section explaining how it leads to the next. Where did they have to guess? Compare their account with the [outline](design.md#outline). Check that the ending answers the opening question.
 
-Ask the same questions in slide order. Skip any that do not apply.
+**Check the evidence.** Use the notes and original sources. Can you reproduce the numbers and explain the baseline? Do the comparisons use the same conditions? What supports each claim about cause or scope? Flag any assumption the audience needs but cannot see.
 
-1. What is the main point in one sentence?
-2. Which term or number can't you explain?
-3. What did you notice first? Does it support the main point?
-4. How do the items being compared differ?
-5. What words could you remove without losing meaning?
+### Review the wording
 
-Report only problems. Give the screenshot filename, exact words on screen, problem, and smallest suggested change. Flag missing facts instead of guessing.
+Check each screenshot first. What stands out? Which term or number is unclear? Can you see the difference being compared? What can you cut? Use `text.md` to check quotes. It includes SVG labels and full code listings but skips speaker notes and text inside images.
 
-After edits, repeat the command with a new output directory. Compare both copies of `text.md` and check the screenshots even where the text stayed the same. Repeat the questions on changed slides and mark each earlier problem as fixed or still open.
+Report gaps in the argument first. For each finding, give the relevant filenames, exact words, unanswered question, and smallest fix. After edits, capture to a new directory. Compare the text and screenshots, recheck transitions around changed slides, and mark findings as fixed or still open.
 
 ### Slides with several steps
 

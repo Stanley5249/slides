@@ -6,7 +6,19 @@ Follow the presenter's instructions if they differ from the examples. See [Autho
 
 ## Outline
 
-Plan the order of the talk before writing slides. If the presenter has no order in mind, start with what the audience already knows. For a talk about a tool, explain the problem it solves first.
+Commit `src/slides/outline.md` with the deck. Name the audience, ask the main question, and give the answer. Add one line per section showing how it helps answer the question. For example:
+
+```md
+Store managers
+
+Should we cache search results? Yes, if prices can be an hour out of date.
+
+1. The database takes 900 ms of a 1,200 ms search.
+2. A cache skips that query for up to an hour.
+3. Repeat searches take 210 ms, but a price change can take an hour to appear.
+```
+
+For an existing deck, start from its current argument. Before drafting, read just the outline. What supports each claim? Why does the next section follow? Flag missing evidence and unanswered questions early. Update the outline when the answer or reasoning changes. Leave slide numbers and review notes out.
 
 If a detail slows down the talk, ask the presenter whether to keep it, move it to an appendix, or leave it out. Add an appendix only if the presenter wants one. Put it after the closing slide, and open it with a divider that says only "Appendix".
 
