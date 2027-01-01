@@ -47,11 +47,18 @@ test:
 # The fast local gate, format checks included
 [group("develop")]
 [parallel]
-check: (_oxfmt "--check") (_just-fmt "--check") typecheck lint test
+check: _checks (_eslint "--cache --cache-strategy content --cache-location .svelte-kit/eslint/")
+
+[parallel]
+_checks: (_oxfmt "--check") (_just-fmt "--check") typecheck _stylelint test
+
+# A type change can affect unchanged callers that ESLint would skip.
+[parallel]
+_full-check: _checks _eslint
 
 # The gate a change has to pass, with every embedded site checked
 [group("develop")]
-ci: check build
+ci: _full-check build
     bun run scripts/check-embeds.ts
 
 # Remove build output
@@ -75,9 +82,8 @@ _sync:
 _oxfmt *args:
     bun run oxfmt {{ args }}
 
-# ESLint reads its cache and warning limit only from the command line.
 _eslint *args: _sync
-    bun run eslint --cache --cache-strategy content --cache-location .svelte-kit/eslint/ --max-warnings 0 {{ args }}
+    bun run eslint --max-warnings 0 {{ args }}
 
 _stylelint:
     bun run stylelint "src/**/slides/**/*.{svelte,css}"
