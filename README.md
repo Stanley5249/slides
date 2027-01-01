@@ -51,6 +51,7 @@ The PDF differs from the live deck:
 
 - Each slide prints once with every fragment shown, so the PDF loses the order in which points appear.
 - Reveal prints without running Animotion actions. A slide driven by `Action`, such as stepped code, prints its first step.
+- Code in `CodeBlock` prints without scrolling, and the page cuts off lines that do not fit. Split a long listing across slides before you export it.
 - Content in `Zoom`, including Mermaid diagrams, prints at its preview size. Crop or split a figure whose labels need the zoom viewer.
 
 Both scripts save files in `build/` by default. The next build clears this directory. Pass `--no-build` to reuse the current build. With this option, the PDF file name omits the commit ID.
