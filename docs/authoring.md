@@ -24,6 +24,7 @@ Each slide in `src/template/slides/` shows one layout. Copy the closest one and 
 | Names and what each one means    | [Definitions](../src/template/slides/550/slide.svelte)        |
 | Two things side by side          | [Comparison](../src/template/slides/600/slide.svelte)         |
 | Exact values                     | [Table](../src/template/slides/900/slide.svelte)              |
+| Rows, one at a time              | [Table steps](../src/template/slides/950/slide.svelte)        |
 | How far apart values are         | [Bar chart](../src/template/slides/1000/slide.svelte)         |
 | Values in groups, or an estimate | [Grouped bar chart](../src/template/slides/1100/slide.svelte) |
 | How a value changes              | [Line chart](../src/template/slides/1150/slide.svelte)        |
@@ -68,6 +69,8 @@ Tailwind utilities are turned off. Use the shared classes, or write CSS in the d
 Put shared CSS overrides in `src/styles/overrides.css`. Avoid class names such as `controls`, `progress`, and `slides`. Reveal already uses these names and can apply its own styles to your elements.
 
 ## Presenter actions
+
+To add one part at a time, put `fragment` on each part. To show every part first and then talk about one at a time, also put `focus-steps` on their parent.
 
 Use the `caption` class for the line that explains each code change. Use `Action` to move forward or undo a step. Use `Transition` to animate a change in layout.
 

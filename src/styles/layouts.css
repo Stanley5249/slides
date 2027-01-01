@@ -40,6 +40,30 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Focus steps
+
+   Everything is on the slide from the start, and each key press dims all but
+   one part. Put `focus-steps` on the parent, such as a list or a `tbody`, and
+   `fragment` on each part. A later fragment outside the parent brings every
+   part back.
+
+   Reveal hides a fragment until its step, and the first rule undoes that.
+   --------------------------------------------------------------------------- */
+
+.reveal .slides .focus-steps > .fragment {
+  visibility: inherit;
+  opacity: 1;
+}
+
+.reveal .slides .focus-steps > * {
+  transition: opacity 0.2s ease;
+}
+
+.reveal .slides .focus-steps:has(> .current-fragment) > :not(.current-fragment) {
+  opacity: 0.55;
+}
+
+/* ---------------------------------------------------------------------------
    Divider
 
    The section number beside the section name. The appendix has no number,
