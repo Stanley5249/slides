@@ -5,9 +5,9 @@ Reusable presentation components live in `src/lib/components` and are exported f
 ## Components
 
 - [BarChart](bar-chart.md): compare measurements as horizontal bars on a shared scale, with labels and values as text.
-- [LineChart](line-chart.md): show how values change along a scale, with one or more panels.
 - [Link](link.md): set a link with an icon, such as the GitHub mark.
 - [Mermaid](mermaid.md): render a Mermaid diagram, zoomable, with the parse error shown in place.
+- [PlotFigure](plot-figure.md): draw lines, points, and distributions with Observable Plot.
 - [Shot](shot.md): put a screenshot on a slide, zoomable, with a labelled slot when the file is missing.
 - [Tex](tex.md): set TeX source as math, rendered at build time with the fonts bundled.
 - [Zoom](zoom.md): show any content as a preview that opens in a modal pan-and-zoom viewer.

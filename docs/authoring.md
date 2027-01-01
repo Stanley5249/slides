@@ -31,6 +31,7 @@ Each slide in `src/template/slides/` shows one layout. Copy the closest one and 
 | How far apart values are         | [Bar chart](../src/template/slides/1000/slide.svelte)         |
 | Values in groups, or an estimate | [Grouped bar chart](../src/template/slides/1100/slide.svelte) |
 | How a value changes              | [Line chart](../src/template/slides/1150/slide.svelte)        |
+| How values spread                | [Distribution](../src/template/slides/1160/slide.svelte)      |
 | A formula                        | [Math](../src/template/slides/1200/slide.svelte)              |
 | How parts connect                | [Diagram](../src/template/slides/1400/slide.svelte)           |
 | When each step runs              | [Timeline](../src/template/slides/1500/slide.svelte)          |
@@ -58,7 +59,7 @@ Follow the [figure guidance](design.md#figures) to choose between Mermaid and SV
 
 If several slides use the same drawing, reuse one SVG component and pass the current step as a prop. Keep the surrounding text and controls outside the SVG.
 
-Use [BarChart](components/bar-chart.md) to compare values on a single horizontal scale, and [LineChart](components/line-chart.md) to show how a value changes. For other charts, try an established plotting library before writing your own HTML or Svelte code. If the data stays the same during the talk, you can export the chart as an image.
+Use [BarChart](components/bar-chart.md) to compare values on a single horizontal scale, and [PlotFigure](components/plot-figure.md) for every other chart. It uses Observable Plot, so do not write your own HTML or SVG for a chart. If the data stays the same during the talk, you can export the chart as an image.
 
 ## Theme and CSS
 
