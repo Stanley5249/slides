@@ -58,7 +58,7 @@ Choose the Catppuccin theme in `src/lib/theme.ts`. This keeps diagrams and code 
 
 Use the shared layouts to position content on the slide. Some drawings need their own positions. For example, a data point's value determines its position on an axis. If stylelint flags that calculation, disable the rule for that line only. Explain why after `--` in the `stylelint-disable-next-line` comment.
 
-If a Tailwind class has no effect, check which CSS rule the browser uses. Animotion and Reveal styles can override Tailwind. For example, Reveal overrides `text-right` on table cells. Use the shared `numeric` class to align numbers on the right.
+Tailwind utilities are turned off. Use the shared classes, or write CSS in the deck. Use the shared `numeric` class to align numbers on the right.
 
 Put shared CSS overrides in `src/styles/overrides.css`. Avoid class names such as `controls`, `progress`, and `slides`. Reveal already uses these names and can apply its own styles to your elements.
 
@@ -66,7 +66,7 @@ Put shared CSS overrides in `src/styles/overrides.css`. Avoid class names such a
 
 Use the `caption` class for the line that explains each code change. Use `Action` to move forward or undo a step. Use `Transition` to animate a change in layout.
 
-By default, Reveal shows fragments in document order. Each `Action` counts as a fragment. If a caption above an action has the `fragment` class, the caption appears too early. To reveal the caption when the action runs, leave out `fragment` and use the action's state to toggle `invisible`.
+By default, Reveal shows fragments in document order. Each `Action` counts as a fragment. If a caption above an action has the `fragment` class, the caption appears too early. To reveal the caption when the action runs, leave out `fragment` and use the action's state to set `style:visibility`.
 
 Opening a slide from a link or reloading it can run an action before the `Code` component finishes loading its highlighter. `Code` ignores calls to `update` during that time. The caption can then advance while the code still shows the first step. Pass the current step's source to the `code` prop so the first render shows the right code.
 

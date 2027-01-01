@@ -334,11 +334,7 @@ html.reveal-print .reveal .slides section:not(.stack) {
 
 /* A column of numbers is read down, not across, so it is set right-aligned in
    figures of one width. The body face has those figures, so no second face is
-   needed to line them up.
-
-   This is a class rather than Tailwind's `text-right tabular-nums` because
-   Animotion sets `text-align: left` on every cell from `@layer presentation`,
-   which outranks a utility here: the utility is generated, and it loses. */
+   needed to line them up. */
 .reveal .slides .numeric {
   font-variant-numeric: tabular-nums;
   text-align: right;

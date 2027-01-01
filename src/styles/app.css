@@ -1,7 +1,7 @@
-/* Tailwind's own layers are declared here so Catppuccin's `@layer base` cannot
-   outrank the presentation defaults below. overrides.css is deliberately
-   unlayered: see its header. */
-@layer theme, base, components, reset, presentation, utilities;
+/* The order is declared here so Catppuccin's `@layer base` cannot outrank the
+   presentation defaults below. overrides.css is deliberately unlayered: see
+   its header. */
+@layer base, reset, presentation;
 
 /* Titles only use this weight. */
 @import "@fontsource/fredoka/600.css";
@@ -12,9 +12,10 @@
 
 @import "@animotion/core/theme" layer(presentation);
 
-@import "tailwindcss/theme";
-@import "tailwindcss/utilities";
-/* Every flavor ships in this file. The name only picks the one a page without a flavor class
+/* Tailwind is installed only to compile this palette. Its utilities are left out, so slides use the
+   shared classes.
+
+   Every flavor ships in this file. The name only picks the one a page without a flavor class
    would fall back to, and src/lib/theme.ts sees to it that no page is ever without one. */
 @import "@catppuccin/tailwindcss/macchiato.css";
 
