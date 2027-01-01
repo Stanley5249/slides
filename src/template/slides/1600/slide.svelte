@@ -2,8 +2,7 @@
   import { Mermaid } from "#lib";
 
   const path = `flowchart LR
-		Browser --> Balancer[Load balancer]
-		Balancer --> API[Search API]
+		Browser --> API[Search API]
 		API --> Cache[(Cache)]
 		API --> Queue[Query queue]
 		Queue --> East[(Database east)]

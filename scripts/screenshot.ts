@@ -153,8 +153,10 @@ try {
           element.getBoundingClientRect().height > 0,
       );
       // The size a diagram's label has on the stage, after the drawing is scaled
-      // to fit. Below this a label is hard to read from the back.
-      const smallest = 18;
+      // to fit. The type scale has no smaller step than this one.
+      const smallest = Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--deck-text-label"),
+      );
       const scale = title.getBoundingClientRect().height / title.offsetHeight;
       const small = [...slide.querySelectorAll<SVGTextElement>("svg text")].find((label) => {
         const size = Number.parseFloat(getComputedStyle(label).fontSize);
