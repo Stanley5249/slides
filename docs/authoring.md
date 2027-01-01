@@ -49,9 +49,9 @@ If no example fits, write a layout in the deck. Use the spacing, type, and color
 
 ## Figures and plots
 
-Follow the [figure guidance](design.md#figures) to choose between Mermaid and SVG. Put the SVG in a `figure` with the `drawing` class, which sets its text, colors, and lines. It overrides `fill` and `stroke` attributes, so choose with these classes on a shape or a group:
+Follow the [figure guidance](design.md#figures) to choose between Mermaid and SVG. Put the SVG in a `figure` with the `drawing` class, which sets its text, colors, and lines. It overrides `fill` and `stroke` attributes, so use these classes instead:
 
-- `box`: a shape with its name inside
+- `box`: a `<g>` with a shape and its name inside. Put the other classes on the same `<g>`.
 - `main`: the part the slide is about
 - `dashed`: waiting, missing, or planned
 - `strong`: bold text

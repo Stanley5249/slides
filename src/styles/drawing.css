@@ -6,7 +6,8 @@
    different decks match. They outrank `fill` and `stroke` attributes.
 
    A plain shape is a mark with no text on it. `box` is for a shape with its
-   name inside. `main`, `dashed`, and `box` work on a shape or on a `<g>`.
+   name inside, and it goes on the `<g>` around both, so the name gets a color
+   that fits. `main` and `dashed` also work on a single shape.
    --------------------------------------------------------------------------- */
 
 .reveal .slides .drawing {
@@ -58,7 +59,7 @@
     --line-width: 4;
   }
 
-  .box.main {
+  .box.main:not(.dashed) {
     --label: var(--deck-canvas);
   }
 
@@ -69,8 +70,14 @@
   }
 
   /* Dashes break up on a dot, so it is hollow instead. */
-  circle.dashed {
+  circle:is(.dashed, .dashed *) {
     --fill: var(--deck-canvas);
     stroke-dasharray: none;
+  }
+
+  /* An arrowhead takes the color of its line. */
+  marker * {
+    fill: context-stroke;
+    stroke: none;
   }
 }
