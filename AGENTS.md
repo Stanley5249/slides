@@ -17,6 +17,7 @@
 - Start each presentation from `main` on its own [deck branch](README.md#deck-branches). Never merge a deck into `main`.
 - Rebase an active deck onto `main` only when it needs a template change. Leave finished decks unchanged, and do not create merge commits.
 - Push deck branches only to a private remote, and check its visibility first. If there is none, keep the branch local.
+- After an approved push to the public `main`, fast-forward `main` on the private remote to the same commit. Keep GitHub Pages disabled there.
 - After rebasing a pushed deck, get approval and push with `--force-with-lease`.
 
 ## Convention
