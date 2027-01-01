@@ -5,13 +5,16 @@
     { section: "First search" },
     {
       label: "Before",
-      segments: [{ value: 2400, tone: "before" }],
-      text: "2,400 ms",
+      segments: [{ value: 1200, tone: "before" }],
+      text: "1,200 ms",
     },
     {
-      label: "After",
-      segments: [{ value: 1200, tone: "after" }],
-      text: "1,200 ms",
+      label: "Index",
+      segments: [
+        { value: 620, tone: "after" },
+        { value: 580, tone: "limit" },
+      ],
+      text: "620 ms",
       strong: true,
     },
     { section: "Repeated search" },
@@ -21,7 +24,7 @@
       text: "1,200 ms",
     },
     {
-      label: "After",
+      label: "Cache",
       segments: [
         { value: 210, tone: "after" },
         { value: 990, tone: "limit" },
@@ -42,5 +45,5 @@
 <div class="column">
   <p>A dashed outline is the time saved, and stripes are an estimate.</p>
 
-  <BarChart {rows} max={1600} valueColumn />
+  <BarChart {rows} max={1200} valueColumn />
 </div>
