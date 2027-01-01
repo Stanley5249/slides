@@ -29,7 +29,7 @@
 <h2>Bar chart</h2>
 
 <div class="column">
-  <p>Bars show how far apart the values are, and color marks the main one.</p>
+  <p>Bars compare the time of a repeated search, and color marks the main one.</p>
 
   <BarChart {rows} max={1200} />
 </div>

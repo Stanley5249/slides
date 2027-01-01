@@ -19,10 +19,6 @@
         <td>Cache</td>
         <td>Repeated search in 210 ms</td>
       </tr>
-      <tr>
-        <td>Saved ranking</td>
-        <td>Not started</td>
-      </tr>
     </tbody>
   </table>
 </div>

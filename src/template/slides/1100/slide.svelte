@@ -9,7 +9,7 @@
       text: "1,200 ms",
     },
     {
-      label: "Index",
+      label: "Database index",
       segments: [
         { value: 620, tone: "after" },
         { value: 580, tone: "limit" },
@@ -33,7 +33,7 @@
       strong: true,
     },
     {
-      label: "Next",
+      label: "Saved ranking",
       segments: [{ value: 90, tone: "estimate" }],
       text: "90 ms",
     },

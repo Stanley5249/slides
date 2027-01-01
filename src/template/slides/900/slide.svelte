@@ -9,7 +9,7 @@
         <th>Option</th>
         <th>New hardware</th>
         <th>Age of results</th>
-        <th class="numeric">Search time</th>
+        <th class="numeric">Repeated search</th>
       </tr>
     </thead>
     <tbody>
