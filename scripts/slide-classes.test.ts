@@ -15,16 +15,23 @@ type Found = { name: string; at: number };
 
 const isNode = (value: unknown): value is Node => typeof value === "object" && value !== null;
 
-/** Names in the value of a class attribute. A string that is only compared with is not a class. */
+/** A string here is compared, looked up, or passed on, so it is not a class. */
+const notClasses = ["BinaryExpression", "CallExpression", "MemberExpression"];
+
+/** Names in the value of a class attribute, without the parts of a built name such as `tone-{kind}`. */
 function names(node: unknown): Found[] {
   if (Array.isArray(node)) return node.flatMap(names);
-  if (!isNode(node) || node.type === "BinaryExpression") return [];
-  const text = node.type === "Text" ? node.data : node.type === "Literal" ? node.value : undefined;
-  if (typeof text === "string") {
-    return text.split(/\s+/).flatMap((name) => (name ? [{ name, at: Number(node.start) }] : []));
+  if (!isNode(node) || notClasses.includes(String(node.type))) return [];
+  const at = Number(node.start);
+  if (node.type === "Property" && isNode(node.key)) {
+    return [{ name: String(node.key.name ?? node.key.value), at }];
   }
-  if (node.type === "ConditionalExpression") return names([node.consequent, node.alternate]);
-  return Object.values(node).flatMap(names);
+  const text = node.type === "Text" ? node.data : node.type === "Literal" ? node.value : undefined;
+  if (typeof text !== "string") return Object.values(node).flatMap(names);
+  return text
+    .split(/\s+/)
+    .filter((name) => name && !/^-|-$/.test(name))
+    .map((name) => ({ name, at }));
 }
 
 function used(node: unknown): Found[] {
@@ -43,7 +50,7 @@ function used(node: unknown): Found[] {
 function unknownClasses(source: string, shared: Iterable<string>) {
   const ast = parse(source, { modern: true });
   const known = new Set([...shared, ...classesIn(ast.css?.content.styles ?? "")]);
-  return used([ast.fragment, ast.module, ast.instance])
+  return used([ast.fragment, ast.module])
     .filter(({ name }) => !known.has(name))
     .map(({ name, at }) => `${source.slice(0, at).split("\n").length}: ${name}`);
 }
@@ -54,12 +61,16 @@ test("finds classes without CSS", () => {
 </script>
 <p class="column w-full">A</p>
 <p class={kind === "wait" ? "own" : "typo"} class:gone={true}>B</p>
+<p class={{ column: true, missing: true }}>C</p>
+<p class={roles["lookup"]}>D</p>
+<p class="tone-{kind}">E</p>
 <style>.own { color: inherit; }</style>`;
 
   expect(unknownClasses(source, ["column", "divider"])).toEqual([
     "4: w-full",
     "5: typo",
     "5: gone",
+    "6: missing",
   ]);
 });
 
