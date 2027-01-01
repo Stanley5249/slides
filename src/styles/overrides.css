@@ -273,6 +273,24 @@ html.reveal-print .reveal .slides section:not(.stack) {
   margin-top: var(--deck-gap-tight);
 }
 
+/* A nested list belongs to the item above it, so its items sit closer. */
+.reveal .slides li > :is(ul, ol),
+.reveal .slides li li + li {
+  margin-top: var(--deck-gap-snug);
+}
+
+/* Names on the left and what each one means on the right. The names take the
+   voice of a label, because bold in the strong color marks an answer. */
+.reveal .slides dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 62ch);
+  gap: var(--deck-gap-tight) var(--deck-gap-wide);
+}
+
+.reveal .slides dt {
+  font-weight: 700;
+}
+
 /* ---------------------------------------------------------------------------
    Tables
 
@@ -324,6 +342,11 @@ html.reveal-print .reveal .slides section:not(.stack) {
 .reveal .slides .numeric {
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+/* A value stays on one line with its unit, and the text columns wrap instead. */
+.reveal .slides td.numeric {
+  white-space: nowrap;
 }
 
 /* A table is set in one face. An identifier still marks itself up as code, but
