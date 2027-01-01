@@ -47,5 +47,5 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun test
-      - run: bun run --bun vite build
+      - run: bun run vite build
       - run: bun run scripts/check-embeds.ts
