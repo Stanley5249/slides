@@ -24,7 +24,7 @@ The `Props` type in the component carries the signature. `class` lands on the ou
 
 ## Timelines
 
-A `gantt` source draws a timeline. Its bars use the primary color. Mark the steps around the main one with `done`, such as `Clear cache :done, 02:00, 1h`, to draw them as outlines.
+A `gantt` source draws a timeline. Its bars use the primary color. Mark the steps around the main one with `done`, such as `Clear cache :done, 02:00, 1h`, to draw them as outlines. Start a task's ID with `wait`, such as `Wait :wait1, 03:00, 1h`, to draw time when nothing runs as an empty dashed box.
 
 ## Size
 

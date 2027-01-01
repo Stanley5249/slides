@@ -196,6 +196,19 @@
     stroke-width: 1.5px;
   }
 
+  /* A timeline task whose ID starts with `wait` is time when nothing runs, so it
+     is an empty dashed box. The fill hides the time grid behind its name. */
+  .diagram :global(.pele-task[data-id^="wait"] rect) {
+    fill: var(--deck-canvas);
+    stroke: var(--deck-ink-quiet);
+    stroke-width: 1.5px;
+    stroke-dasharray: 6 4;
+  }
+
+  .diagram :global(.pele-task[data-id^="wait"] text) {
+    fill: var(--deck-ink);
+  }
+
   .diagram :global(svg) {
     display: block;
     width: 100%;
