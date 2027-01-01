@@ -27,6 +27,6 @@
 
 ## Review
 
-- Review the [outline](docs/design.md#outline) before drafting. [Check the argument](docs/authoring.md#review-the-argument) as you finish each section and when the full draft is ready.
+- Get an independent review of the [outline](docs/design.md#outline) before drafting and [check the argument](docs/authoring.md#review-the-argument) section by section. Test the full draft with a new reader. For local edits, recheck only the affected material.
 - Run `just check` for code or style changes. For documentation-only changes, run `bun run oxfmt --check` with the changed file paths.
 - After a visual change, run `bun run scripts/screenshot.ts` with the slide numbers you changed. Read its report and look at the screenshots. Fix layout warnings, or tell the presenter why a slide needs the exception. See [additional checks](docs/authoring.md#checks) for steps, neighboring slides, and embedded sites.

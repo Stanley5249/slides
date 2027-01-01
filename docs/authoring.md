@@ -88,17 +88,23 @@ Follow the [review instructions](../AGENTS.md#review). Inspect the [screenshots]
 
 ### Review the argument
 
-**As you finish each section**, find the slides that support its takeaway in the [outline](design.md#outline). Where might the audience lack context? Verify claims against sources and try the steps you teach. Recalculate derived numbers, check units and baselines, and identify the evidence for each causal claim. Flag conditions the audience needs but cannot see.
+**Section review.** Give an independent reviewer the [outline](design.md#outline), slides, notes, relevant discussions, and original sources. Ask them to find the evidence for the section's takeaway and check what the audience already knows. What would the audience lose if you cut each sentence, label, table entry, or code example?
 
-**For a new deck or a change in direction**, run `bun run scripts/screenshot.ts --steps --out <dir>` in a new directory. Give a first-time reader only the audience description, screenshots, and `text.md`. Ask them to describe the purpose, summarize each section in one line, and point out where they had to guess. For each promise in the opening, ask them to point to the slide and evidence that fulfill it or flag what is missing. Compare their account with the outline.
+Verify terms against the implementation or reference. Trace numbers to the measurement code or method and repeat the calculation. Check units, baselines, and whether the conditions match. For a claim about cause, identify the test that separates it from other explanations. Try any steps the slides teach.
 
-**After a local edit**, recheck the changed slides, their transitions, and any conclusions that depend on them. Reuse unchanged results.
+**For a new deck or a change in direction**, run `bun run scripts/screenshot.ts --steps --out <dir>` in a new directory. Give a first-time reader only the audience description, screenshots, and `text.md` for one version. Ask them to describe the purpose, summarize each section in one line, and point out where they had to guess. For each promise in the opening, ask them to point to the slide and evidence that fulfill it or flag what is missing. Check their citations against the slides, then compare their account with the outline.
+
+**Local edits.** Check a wording change in context. For a new number, recheck its source, calculation, and dependent conclusions. For a new section, review it and the transitions on both sides. Reuse unchanged results.
 
 ### Review the wording
 
 Look at the screenshots first. What stands out? Which term or number is unclear? Can you see the difference being compared? What can you cut? Use `text.md` to check quotes. It includes full code listings but skips notes and text inside images.
 
-Report gaps in the argument first. Quote the slide, identify the missing step or conflicting evidence, and suggest the smallest fix. For a full review, include the revision, command, audience, reviewer model, and any slides skipped. After edits, compare the affected screenshots and text and mark each finding fixed or open.
+### Resolve findings
+
+Report gaps in the argument first. Give the slide number, exact words, missing step or conflicting evidence, and smallest fix. For a full review, include the revision, command, audience, reviewer model, and any slides skipped.
+
+The author checks each finding. Mark it fixed after verifying the change, rejected with evidence, or open with the missing evidence or decision. Compare changed screenshots and text. Stop when no actionable issues remain or after three rounds. Tell the presenter what remains open.
 
 ### Slides with several steps
 

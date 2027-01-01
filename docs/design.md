@@ -6,6 +6,8 @@ Follow the presenter's instructions if they differ from the examples. See [Autho
 
 ## Outline
 
+Start with the presenter's goal. Check relevant discussions, past feedback, and original sources. Separate why the team made a choice from what later tests showed and what remains a guess.
+
 Commit `src/slides/outline.md` on the deck branch. For an existing talk, start from the current slides. Name the audience, what they should understand or do, and one takeaway per section. For example:
 
 ```md
@@ -18,7 +20,9 @@ Help them run the project checks before opening a pull request.
 - Failures: Fix a formatting error and rerun the check.
 ```
 
-Before drafting, check what each section assumes and where the audience learns it. Flag missing evidence. Update the outline when the direction changes. Leave out slide numbers and review notes.
+Before drafting, have someone other than the author challenge the outline. Which sections can go? What must the audience learn first? What evidence is missing? For a design choice, ask where the simplest alternative falls short, what the choice costs, and when the alternative wins.
+
+Resolve gaps in the plan before writing slides. Update the outline when the direction changes. Leave out slide numbers and review notes.
 
 If a detail slows down the talk, ask the presenter whether to keep it, move it to an appendix, or leave it out. Add an appendix only if the presenter wants one. Put it after the closing slide, and open it with a divider that says only "Appendix".
 
