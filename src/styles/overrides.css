@@ -116,6 +116,12 @@ html.reveal-print .reveal .slides section:not(.stack) {
   top: 0 !important;
 }
 
+/* On a narrow phone Reveal stacks the slides in a scrolling page and sets each
+   one to `display: block !important`, which drops the frame. */
+.reveal-viewport.reveal-scroll .reveal .slides section:not(.stack) {
+  display: grid !important;
+}
+
 /* Animotion steppers are empty control divs that become visible as the deck
    advances. They are markers, not content, so they never take a row. */
 .reveal .slides .fragment:empty {
