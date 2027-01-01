@@ -85,7 +85,7 @@ Follow the [review instructions](../AGENTS.md#review). Inspect the [screenshots]
 
 ### Slides with several steps
 
-The screenshot shows only the last step. Open the slide from a direct link. Step forward and backward. Check that each caption matches the drawing or code.
+Run `bun run scripts/screenshot.ts <slide> --steps` to capture every step. Then open the slide from a direct link. Step forward and backward. Check that each caption matches the drawing or code.
 
 ### Blurry slides
 

@@ -4,13 +4,16 @@
 // slides whose content runs past the stage. Source checks pass a slide whose
 // table pushes its caption off the bottom, so this is the check that sees it.
 //
-// Usage: bun run scripts/screenshot.ts [slide ...] [--out <dir>] [--no-build]
+// Usage: bun run scripts/screenshot.ts [slide ...] [--steps] [--out <dir>] [--no-build]
 //
 // A slide is named as the counter shows it: `3` is the third slide, or every
 // slide in the third stack, and `3.2` is the second slide in that stack. With
 // no slides named, it captures them all. It exits with 1 when a slide
 // overflows. It only warns when a slide leaves the shared layout, because some
 // slides have a reason to.
+//
+// With `--steps` it captures every step, as `3-0.png`, `3-1.png`, and so on.
+// `3-0` is the slide before the first key press.
 
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -21,6 +24,7 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     out: { type: "string", default: "build/screenshots" },
+    steps: { type: "boolean", default: false },
     "no-build": { type: "boolean", default: false },
   },
 });
@@ -53,31 +57,47 @@ try {
             Number(fragment.dataset.fragmentIndex),
           ),
         );
-        const hash = last < 0 ? `#/${h}/${v}` : `#/${h}/${v}/${last}`;
-        return { name, stack: `${h + 1}`, hash };
+        return { slide: name, stack: `${h + 1}`, path: `#/${h}/${v}`, last };
       });
     }),
   );
 
   const unknown = positionals.filter(
-    (wanted) => !slides.some(({ name, stack }) => wanted === name || wanted === stack),
+    (wanted) => !slides.some(({ slide, stack }) => wanted === slide || wanted === stack),
   );
   if (unknown.length > 0) throw new Error(`No slide named ${unknown.join(", ")}.`);
 
-  for (const { name, stack, hash } of slides) {
-    if (
-      positionals.length > 0 &&
-      !positionals.some((wanted) => wanted === name || wanted === stack)
-    ) {
-      continue;
-    }
+  const shots = slides
+    .filter(
+      ({ slide, stack }) =>
+        positionals.length === 0 ||
+        positionals.some((wanted) => wanted === slide || wanted === stack),
+    )
+    .flatMap(({ slide, path, last }) => {
+      if (!values.steps || last < 0) return [{ slide, name: slide, path, step: last }];
+      // Reveal counts fragments from 0, and -1 is the slide before any of them.
+      return Array.from({ length: last + 2 }, (_, index) => ({
+        slide,
+        name: `${slide}-${index}`,
+        path,
+        step: index - 1,
+      }));
+    });
 
+  for (const { slide, name, path, step } of shots) {
     await page.evaluate((hash) => {
       location.hash = hash;
-    }, hash);
-    await page.waitForSelector(`[data-screenshot="${name}"].present`, {
-      state: "attached",
-    });
+    }, `${path}/${step}`);
+    // Two steps share a slide, so wait for the step as well as the slide.
+    await page.waitForFunction(
+      ({ slide, step }) => {
+        const section = document.querySelector(`[data-screenshot="${slide}"].present`);
+        if (!section) return false;
+        const current = section.querySelector<HTMLElement>(".current-fragment");
+        return Number(current?.dataset.fragmentIndex ?? -1) === step;
+      },
+      { slide, step },
+    );
 
     // Reveal loads a slide's images only when the slide comes near, and the
     // actions run as transitions, so measure once both have settled.
