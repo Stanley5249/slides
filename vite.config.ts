@@ -11,7 +11,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     sveltekit({
-      adapter: pages ? staticAdapter() : bunAdapter(),
+      adapter: pages ? staticAdapter() : bunAdapter({ precompress: true }),
       paths: { base },
       prerender: {
         handleHttpError: ({ path, message }) => {
