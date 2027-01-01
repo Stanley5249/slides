@@ -1,8 +1,9 @@
 // Flags slide CSS that chooses its own layout values instead of the shared
 // ones. The layout classes and the spacing and type scales decide most
-// geometry, so a slide that writes its own gap, font size, or column width is
-// where slides drift apart. A border, a stroke, or the size of a drawing is
-// the drawing's own measure and stays unchecked.
+// geometry, and theme.css names every color, so a slide that writes its own
+// gap, font size, column width, or color is where slides drift apart. The width
+// of a border or a stroke and the size of a drawing are the drawing's own
+// measures and stay unchecked.
 //
 // A declaration a slide needs anyway takes a disable comment with a reason:
 //
@@ -18,7 +19,12 @@ export default {
   rules: {
     "declaration-property-value-disallowed-list": {
       position: ["absolute", "fixed"],
+      // The color roles follow the theme. A palette color skips them.
+      "/.*/": ["/--catppuccin-/"],
     },
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["/^(rgb|hsl)a?$/", "hwb", "/^(ok)?(lab|lch)$/"],
     // em follows the type and var() takes a scale step, so only the units
     // that fix a length are refused.
     "declaration-property-unit-disallowed-list": {

@@ -44,7 +44,7 @@ Each slide in `src/template/slides/` shows one layout. Copy the closest one and 
 
 Put the content in one `column` below the heading. Without it, the slide grid may push the last block to the bottom.
 
-If no example fits, write a layout in the deck. Use the spacing, type, and color variables in `src/styles/` so the slide still matches the others. Stylelint reports lengths that skip the spacing and type scales.
+If no example fits, write a layout in the deck. Use the spacing, type, and color variables in `src/styles/` so the slide still matches the others. Stylelint reports lengths and colors that skip them.
 
 ## Figures and plots
 
@@ -58,7 +58,7 @@ Choose the Catppuccin theme in `src/lib/theme.ts`. This keeps diagrams and code 
 
 Use the shared layouts to position content on the slide. Some drawings need their own positions. For example, a data point's value determines its position on an axis. If stylelint flags that calculation, disable the rule for that line only. Explain why after `--` in the `stylelint-disable-next-line` comment.
 
-Tailwind utilities are turned off. Use the shared classes, or write CSS in the deck. Use the shared `numeric` class to align numbers on the right.
+Tailwind utilities are turned off. Use the shared classes, or write CSS in the deck. `just check` reports a class that has no CSS. It cannot see a class name that the code builds from parts. Use the shared `numeric` class to align numbers on the right.
 
 Put shared CSS overrides in `src/styles/overrides.css`. Avoid class names such as `controls`, `progress`, and `slides`. Reveal already uses these names and can apply its own styles to your elements.
 
