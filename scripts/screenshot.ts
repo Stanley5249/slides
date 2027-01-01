@@ -19,6 +19,7 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { build, openDeck, waitForDeck } from "./deck-browser.ts";
+import { slideText } from "./slide-text.ts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -34,6 +35,7 @@ await mkdir(values.out, { recursive: true });
 
 const deck = await openDeck();
 const overflowing: string[] = [];
+const transcript: string[] = [];
 let warnings = 0;
 try {
   const { page, origin } = deck;
@@ -225,6 +227,9 @@ try {
     warnings += issues.length;
     for (const warning of issues) console.log(`${name}: warning: ${warning}`);
 
+    const text = await page.locator(`[data-screenshot="${slide}"].present`).evaluate(slideText);
+    transcript.push(`## ${name}.png\n\n${text.replace(/^/gm, "    ")}`);
+
     const file = join(values.out, `${name}.png`);
     await page.screenshot({ path: file });
 
@@ -234,10 +239,11 @@ try {
       for (const element of outside) console.log(`  ${element}`);
     }
   }
-  console.log(`Wrote screenshots to ${values.out}.`);
+  await Bun.write(join(values.out, "text.md"), transcript.join("\n\n") + "\n");
+  console.log(`Wrote screenshots and text.md to ${values.out}.`);
   console.log(
     warnings > 0
-      ? `${warnings} layout warnings. See docs/authoring.md#layout.`
+      ? `${warnings} layout ${warnings === 1 ? "warning" : "warnings"}. See docs/authoring.md#checks.`
       : "No layout warnings.",
   );
 } finally {

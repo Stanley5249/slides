@@ -35,7 +35,7 @@ The screenshot and PDF scripts build the deck and start a local server. They ope
 bun run playwright install chromium-headless-shell
 ```
 
-The screenshot script captures each slide at 1280x720 after the last step. Pass `--steps` to capture every step. Use the numbers shown on the slides, such as `3` or `3.2`, not the folder names. Leave out the numbers to capture all slides. The script exits with code 1 if content extends beyond a slide. Its layout warnings do not change the exit code.
+The screenshot script captures each slide at 1280x720 after the last step. It saves [the text for review](docs/authoring.md#review-the-wording) in `text.md` beside the screenshots. Pass `--steps` to capture every step. Use the numbers shown on the slides, such as `3` or `3.2`, not the folder names. Leave out the numbers to capture all slides. The script exits with code 1 if content extends beyond a slide. Its layout warnings do not change the exit code.
 
 ```sh
 bun run scripts/screenshot.ts [slide ...] [--steps] [--out <dir>]

@@ -1,7 +1,7 @@
 <h2>Table steps</h2>
 
 <div class="column">
-  <p>Each key press keeps one row bright, and the last one brings all back.</p>
+  <p>Press the right arrow to highlight each row in turn. A fourth press restores full brightness.</p>
 
   <table>
     <thead>

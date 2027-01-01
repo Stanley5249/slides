@@ -86,6 +86,24 @@ See [Animotion](https://animotion.pages.dev/llms.txt) for slide behavior, [Svelt
 
 Follow the [review instructions](../AGENTS.md#review). Inspect the [screenshots](../README.md#check-and-export-the-rendered-deck) even if the overflow check passes. Labels can overlap, an SVG can cut off an axis, and a preview can be too small to read.
 
+### Review the wording
+
+Run `bun run scripts/screenshot.ts --steps --out <dir>` in a fresh output directory. Record the deck commit, command, audience, and reviewer model with the findings. Keep the files if the deck has uncommitted changes.
+
+Give each reviewer only the audience description, screenshots, and `text.md`. Ask them to look at each screenshot first, then use the matching filename in `text.md` to check quotes. The file includes SVG labels and full code listings, even lines you have to scroll to see. It skips speaker notes and text inside images.
+
+Ask the same questions in slide order. Skip any that do not apply.
+
+1. What is the main point in one sentence?
+2. Which term or number can't you explain?
+3. What did you notice first? Does it support the main point?
+4. How do the items being compared differ?
+5. What words could you remove without losing meaning?
+
+Report only problems. Give the screenshot filename, exact words on screen, problem, and smallest suggested change. Flag missing facts instead of guessing.
+
+After edits, repeat the command with a new output directory. Compare both copies of `text.md` and check the screenshots even where the text stayed the same. Repeat the questions on changed slides and mark each earlier problem as fixed or still open.
+
 ### Slides with several steps
 
 Run `bun run scripts/screenshot.ts <slide> --steps` to capture every step. Then open the slide from a direct link. Step forward and backward. Check that each caption matches the drawing or code.
