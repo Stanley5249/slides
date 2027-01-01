@@ -1,0 +1,76 @@
+/* ---------------------------------------------------------------------------
+   Drawing
+
+   An SVG drawn by hand, for a figure Mermaid cannot place. A slide sets the
+   positions, and the classes here pick the colors and lines, so drawings in
+   different decks match. They outrank `fill` and `stroke` attributes.
+
+   A plain shape is a mark with no text on it. `box` is for a shape with its
+   name inside. `main`, `dashed`, and `box` work on a shape or on a `<g>`.
+   --------------------------------------------------------------------------- */
+
+.reveal .slides .drawing {
+  --fill: var(--deck-mark);
+  --outline: none;
+  --line: var(--deck-mark);
+  --line-width: 2;
+  --label: var(--deck-ink);
+
+  width: 100%;
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  text {
+    fill: var(--label);
+    font-size: var(--deck-text-label);
+  }
+
+  :is(rect, circle, ellipse, polygon) {
+    fill: var(--fill);
+    stroke: var(--outline);
+    stroke-width: 1.5;
+  }
+
+  :is(path, line, polyline) {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: var(--line-width);
+  }
+
+  .strong {
+    font-weight: 700;
+  }
+
+  /* White text on the gray of a mark has a contrast of only 3.5:1, so a box
+     is pale with an outline. */
+  .box {
+    --fill: var(--deck-hover);
+    --outline: var(--deck-mark);
+  }
+
+  .main {
+    --fill: var(--deck-primary);
+    --outline: none;
+    --line: var(--deck-primary);
+    --line-width: 4;
+  }
+
+  .box.main {
+    --label: var(--deck-canvas);
+  }
+
+  .dashed {
+    --fill: none;
+    --outline: var(--deck-ink-quiet);
+    stroke-dasharray: 6 4;
+  }
+
+  /* Dashes break up on a dot, so it is hollow instead. */
+  circle.dashed {
+    --fill: var(--deck-canvas);
+    stroke-dasharray: none;
+  }
+}

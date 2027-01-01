@@ -34,6 +34,7 @@ Each slide in `src/template/slides/` shows one layout. Copy the closest one and 
 | A formula                        | [Math](../src/template/slides/1200/slide.svelte)              |
 | How parts connect                | [Diagram](../src/template/slides/1400/slide.svelte)           |
 | When each step runs              | [Timeline](../src/template/slides/1500/slide.svelte)          |
+| Marks at exact positions         | [Drawing](../src/template/slides/1550/slide.svelte)           |
 | What people see on a screen      | [Screenshot](../src/template/slides/1800/slide.svelte)        |
 | Source code, all at once         | [Code](../src/template/slides/2100/slide.svelte)              |
 | Source code that scrolls         | [Long code](../src/template/slides/2200/slide.svelte)         |
@@ -48,7 +49,14 @@ If no example fits, write a layout in the deck. Use the spacing, type, and color
 
 ## Figures and plots
 
-Follow the [figure guidance](design.md#figures) to choose between Mermaid and SVG. If several slides use the same drawing, reuse one SVG component and pass the current step as a prop. Keep the surrounding text and controls outside the SVG.
+Follow the [figure guidance](design.md#figures) to choose between Mermaid and SVG. Put the SVG in a `figure` with the `drawing` class, which sets its text, colors, and lines. It overrides `fill` and `stroke` attributes, so choose with these classes on a shape or a group:
+
+- `box`: a shape with its name inside
+- `main`: the part the slide is about
+- `dashed`: waiting, missing, or planned
+- `strong`: bold text
+
+If several slides use the same drawing, reuse one SVG component and pass the current step as a prop. Keep the surrounding text and controls outside the SVG.
 
 Use [BarChart](components/bar-chart.md) to compare values on a single horizontal scale, and [LineChart](components/line-chart.md) to show how a value changes. For other charts, try an established plotting library before writing your own HTML or Svelte code. If the data stays the same during the talk, you can export the chart as an image.
 
